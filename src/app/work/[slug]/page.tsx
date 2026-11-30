@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/page-hero";
 import { CaseStudyCard, clientLabel } from "@/components/cards/case-study-card";
-import { caseStudyImage } from "@/content/images";
+import { projectScreenshots } from "@/content/images";
+import { ProjectVisual } from "@/components/art/project-visual";
 import { CtaBand } from "@/components/sections/cta-band";
 import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeading } from "@/components/ui/section";
@@ -54,10 +55,19 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         eyebrow={c.sector}
         title={c.title}
         lead={c.summary}
-        image={caseStudyImage[c.slug]}
       />
 
       <Section className="!pb-0">
+        <figure className="mb-12">
+          <div className={projectScreenshots[c.slug] ? "aspect-[16/10] sm:aspect-[16/9]" : ""}>
+            <ProjectVisual study={c} variant="page" priority />
+          </div>
+          <figcaption className="mt-3 text-sm text-muted">
+            {projectScreenshots[c.slug]
+              ? `The live site at ${projectScreenshots[c.slug]?.site}, November 2026.`
+              : "The project's architecture, drawn from the stack we used."}
+          </figcaption>
+        </figure>
         <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <dt className="eyebrow">Client</dt>

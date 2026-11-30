@@ -22,7 +22,7 @@ export default function ServicesPage() {
         eyebrow="Services"
         title="Software and AI services, delivered end to end."
         lead="One team covers product, design, engineering, AI, QA and DevOps. Engage us for a complete build or for the part you need."
-        image="webDev"
+        image="monitorsCode"
       >
         <ButtonLink href="/start-a-project">Start a project</ButtonLink>
         <ButtonLink href="/ai" variant="secondary">

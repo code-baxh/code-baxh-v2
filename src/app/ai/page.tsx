@@ -30,7 +30,7 @@ export default function AiPage() {
         eyebrow="AI services"
         title="AI that works in production, not only in the demo."
         lead="We design, build and run AI features that are grounded in your data, measured against real cases and affordable to operate."
-        image="aiAgents"
+        image="chipGlow"
       >
         <ButtonLink href="/start-a-project">Request an AI readiness review</ButtonLink>
         <ButtonLink href="/blog/ai-readiness-assessment#take-the-free-ai-readiness-assessment" variant="secondary">
