@@ -134,9 +134,7 @@ Write automated tests that create two tenants, sign in as a member of one, and a
 
 For most SaaS MVPs, we start with a shared schema, a `tenant_id` on every row, and Postgres row-level security. It is cheap to run, fast to build, and well isolated when implemented carefully. We keep database-per-tenant for enterprise customers who require it.
 
-We built a [multi-tenant SaaS MVP](/work/multi-tenant-saas-mvp) on PostgreSQL, with tenant isolation, Stripe subscriptions and role-based access live from the first release.
-
-{/* BILAL: Did the multi-tenant SaaS MVP use a shared schema with row-level security? The case study confirms tenant isolation on PostgreSQL but not the model. If yes, we can say "we used this approach" again here. */}
+We used this approach to ship a [multi-tenant SaaS MVP](/work/multi-tenant-saas-mvp): a shared schema on PostgreSQL with row-level security, plus Stripe subscriptions and role-based access, all live from the first release.
 
 ## Frequently asked questions
 
