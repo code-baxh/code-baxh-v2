@@ -64,7 +64,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </div>
           <figcaption className="mt-3 text-sm text-muted">
             {projectScreenshots[c.slug]
-              ? `The live site at ${projectScreenshots[c.slug]?.site}, November 2026.`
+              ? "Screenshot of the live product, November 2026, with the client's logo blurred."
               : "The project's architecture, drawn from the stack we used."}
           </figcaption>
         </figure>
