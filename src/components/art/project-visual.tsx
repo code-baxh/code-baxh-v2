@@ -19,7 +19,7 @@ export function ProjectVisual({ study, variant, priority }: { study: CaseStudy; 
     <div className={cn("blueprint relative h-full w-full overflow-hidden bg-[#070a11]", variant === "page" && "rounded-[var(--radius-card)] border border-line")}>
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(55%_65%_at_80%_10%,rgb(250_184_30/0.14),transparent)]" />
       {shot ? (
-        <BrowserShot src={shot.src} site={shot.site} alt={variant === "page" ? shot.alt : ""} variant={variant} priority={priority} />
+        <BrowserShot src={shot.src} alt={variant === "page" ? shot.alt : ""} variant={variant} priority={priority} />
       ) : (
         <StackDiagram stack={study.stack} variant={variant} />
       )}
@@ -27,7 +27,8 @@ export function ProjectVisual({ study, variant, priority }: { study: CaseStudy; 
   );
 }
 
-function BrowserShot({ src, site, alt, variant, priority }: { src: string; site: string; alt: string; variant: Variant; priority?: boolean }) {
+/** Browser frame with an empty address bar: client URLs are never shown. */
+function BrowserShot({ src, alt, variant, priority }: { src: string; alt: string; variant: Variant; priority?: boolean }) {
   return (
     <div className={cn("absolute inset-0", variant === "card" ? "px-4 pt-4" : "px-4 pt-5 sm:px-12 sm:pt-10")}>
       <div className="relative flex h-full flex-col overflow-hidden rounded-t-lg border border-b-0 border-white/15 bg-white shadow-[0_20px_60px_-20px_rgb(0_0_0/0.8)]">
@@ -35,7 +36,7 @@ function BrowserShot({ src, site, alt, variant, priority }: { src: string; site:
           <span className="size-2 rounded-full bg-[#ff5f57]" />
           <span className="size-2 rounded-full bg-[#febc2e]" />
           <span className="size-2 rounded-full bg-[#28c840]" />
-          <span className="ml-2 truncate rounded bg-white px-2 py-0.5 font-mono text-[0.625rem] text-[#4a5568]">{site}</span>
+          <span aria-hidden className="ml-2 h-3.5 w-2/5 max-w-56 rounded bg-white" />
         </div>
         <div className="relative flex-1">
           <Image

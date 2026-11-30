@@ -53,25 +53,23 @@ export const serviceImage: Record<string, ImageKey> = {
 };
 
 /**
- * Real screenshots of live client sites, taken in November 2026, for case studies whose
- * client agreed to be named. Case studies without one get a generated architecture visual
- * built from their tech stack (components/art/project-visual.tsx), never a stock photo.
+ * Real screenshots of live client products, taken in November 2026, for case studies whose
+ * client agreed to be named. Client logos are blurred and no URL is shown anywhere, by
+ * Bilal's rule. Case studies without one get a generated architecture visual built from
+ * their tech stack (components/art/project-visual.tsx), never a stock photo.
  */
-export const projectScreenshots: Partial<Record<string, { src: string; site: string; alt: string }>> = {
+export const projectScreenshots: Partial<Record<string, { src: string; alt: string }>> = {
   "omnichannel-messaging-saas": {
     src: "/images/work/omnichannel-messaging-saas.jpg",
-    site: "alive5.com",
-    alt: "The Alive5 website home page, with chat messages around a live conversation view",
+    alt: "Home page of the live product, with chat messages around a live conversation view",
   },
   "ai-call-analysis": {
     src: "/images/work/ai-call-analysis.jpg",
-    site: "lead-rescue.com",
-    alt: "The Lead Rescue website home page",
+    alt: "Home page of the live product, asking whether you want more calls to convert into appointments",
   },
   "transit-rewards-app": {
     src: "/images/work/transit-rewards-app.jpg",
-    site: "transitrewards.ca",
-    alt: "The Transit Rewards website, showing the rider app on a phone",
+    alt: "Home page of the live product, showing the rider app's rewards dashboard on a phone",
   },
 };
 
