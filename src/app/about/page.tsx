@@ -27,7 +27,7 @@ export default function AboutPage() {
         eyebrow="About CodeBaxh"
         title="A founder-led company with a specialist team behind every build."
         lead="CodeBaxh is a software development and AI company. We partner with startups and established businesses to design, build and run web, mobile, SaaS and AI products."
-        image="globalNetwork"
+        image="laptopCode"
       />
 
       <Section>

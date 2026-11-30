@@ -1460,11 +1460,11 @@ export const aiServices = services.filter((s) => s.category === "ai");
 
 /** Curated, merged line-up shown on the home page. Each card links to an existing service page. */
 export const homeServices: { title: string; summary: string; href: string; icon: string; image: string }[] = [
-  { title: "SaaS & MVP Development", summary: "Multi-tenant SaaS and focused first versions, on architecture that carries you from launch to scale.", href: "/services/saas-development", icon: "layers", image: "saas" },
+  { title: "SaaS & MVP Development", summary: "Multi-tenant SaaS and focused first versions, on architecture that carries you from launch to scale.", href: "/services/saas-development", icon: "layers", image: "laptopCode" },
   { title: "Custom & Enterprise Software", summary: "Software designed around how your organisation works, with the integration, security and governance it needs.", href: "/services/custom-software-development", icon: "building", image: "dashboard" },
-  { title: "Web & Mobile App Development", summary: "Fast web applications in Next.js and React, and iOS and Android apps from one React Native codebase.", href: "/services/web-development", icon: "globe", image: "webDev" },
+  { title: "Web & Mobile App Development", summary: "Fast web applications in Next.js and React, and iOS and Android apps from one React Native codebase.", href: "/services/web-development", icon: "globe", image: "mobile" },
   { title: "RAG & LLM Integration", summary: "Language models connected to your own data, with answers that cite their sources.", href: "/services/ai-integration", icon: "plug", image: "aiChip" },
-  { title: "AI Agents & Chatbots", summary: "Agents that complete multi-step work across your tools, and assistants grounded in your content.", href: "/services/ai-agent-development", icon: "bot", image: "agenticAi" },
+  { title: "AI Agents & Chatbots", summary: "Agents that complete multi-step work across your tools, and assistants grounded in your content.", href: "/services/ai-agent-development", icon: "bot", image: "neural" },
   { title: "API, Cloud & DevOps", summary: "Secure APIs and backends, cloud infrastructure, CI/CD and payment gateway integration.", href: "/services/cloud-devops", icon: "cloud", image: "servers" },
   { title: "QA & Testing", summary: "Manual and automated testing across web, mobile and APIs, built into every release.", href: "/services/qa-testing", icon: "check", image: "jsCode" },
   { title: "Requirements & Documentation", summary: "Workshops, BRD, SRS, user stories and wireframes that turn an idea into a buildable scope.", href: "/services/requirements-documentation", icon: "file", image: "keyboardCode" },

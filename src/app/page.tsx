@@ -12,6 +12,7 @@ import { Testimonials } from "@/components/sections/testimonials";
 import { Hero } from "@/components/hero/hero";
 import { ToolLogos } from "@/components/sections/tool-logos";
 import { Photo } from "@/components/ui/photo";
+import { AiPipelineArt } from "@/components/art/ai-pipeline-art";
 import { MarketsMap } from "@/components/art/markets-map";
 import { MarketLinks } from "@/components/sections/market-links";
 import { aiServices, homeServices } from "@/content/services";
@@ -71,7 +72,7 @@ export default function HomePage() {
         </Reveal>
         <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal className="h-full">
-            <Photo name="agenticAi" className="h-full min-h-72" sizes="(min-width: 1024px) 42vw, 100vw" />
+            <AiPipelineArt className="h-full" />
           </Reveal>
           <Reveal delay={0.06}>
             <ul className="grid gap-x-10 sm:grid-cols-2">

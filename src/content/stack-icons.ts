@@ -1,0 +1,151 @@
+import {
+  siAngular,
+  siAnthropic,
+  siBootstrap,
+  siChartdotjs,
+  siElasticsearch,
+  siExpress,
+  siFastapi,
+  siGooglegemini,
+  siJavascript,
+  siJsonwebtokens,
+  siLangchain,
+  siMapbox,
+  siMarkdown,
+  siMeta,
+  siMongodb,
+  siMysql,
+  siNestjs,
+  siNextdotjs,
+  siNodedotjs,
+  siPostgresql,
+  siPrisma,
+  siPuppeteer,
+  siPython,
+  siQdrant,
+  siReact,
+  siSocketdotio,
+  siStripe,
+  siTailwindcss,
+  siTypescript,
+  siVercel,
+  siWebrtc,
+  siWordpress,
+  type SimpleIcon,
+} from "simple-icons";
+
+/**
+ * Logos and architecture layers for the technologies in case study stacks, used by the
+ * generated project visuals (components/art/project-visual.tsx). Logos come from
+ * simple-icons (CC0) and are served by app/tool-icons/[icon]/route.ts. Names without a
+ * simple-icons glyph (AWS, OpenAI, GoHighLevel and generic terms) get the AWS mark or a
+ * short monogram instead.
+ */
+export type StackLayer = "app" | "api" | "ai" | "data";
+
+export type StackLogo = SimpleIcon | { mark: "aws" } | { monogram: string };
+
+const aws = { mark: "aws" } as const;
+
+export const stackLogos: Record<string, StackLogo> = {
+  "Next.js": siNextdotjs,
+  React: siReact,
+  "React Native": siReact,
+  Angular: siAngular,
+  "Tailwind CSS": siTailwindcss,
+  Bootstrap: siBootstrap,
+  "Chart.js": siChartdotjs,
+  Markdown: siMarkdown,
+  TypeScript: siTypescript,
+  JavaScript: siJavascript,
+  "Node.js": siNodedotjs,
+  NestJS: siNestjs,
+  Express: siExpress,
+  Python: siPython,
+  FastAPI: siFastapi,
+  "Socket.io": siSocketdotio,
+  WebRTC: siWebrtc,
+  Puppeteer: siPuppeteer,
+  JWT: siJsonwebtokens,
+  NextAuth: { monogram: "Auth" },
+  "REST APIs": { monogram: "REST" },
+  OpenAI: { monogram: "GPT" },
+  GPT: { monogram: "GPT" },
+  Gemini: siGooglegemini,
+  Claude: siAnthropic,
+  LangChain: siLangchain,
+  LLaMA: siMeta,
+  "Automatic Speech Recognition": { monogram: "ASR" },
+  PostgreSQL: siPostgresql,
+  MongoDB: siMongodb,
+  MySQL: siMysql,
+  SQL: { monogram: "SQL" },
+  DynamoDB: aws,
+  Elasticsearch: siElasticsearch,
+  Qdrant: siQdrant,
+  Prisma: siPrisma,
+  Stripe: siStripe,
+  Mapbox: siMapbox,
+  AWS: aws,
+  "AWS Amplify": aws,
+  Vercel: siVercel,
+  WordPress: siWordpress,
+  GoHighLevel: { monogram: "GHL" },
+};
+
+/** Where each technology sits in a simple app → API → AI → data diagram. Languages are left out. */
+export const stackLayers: Record<string, StackLayer> = {
+  "Next.js": "app",
+  React: "app",
+  "React Native": "app",
+  Angular: "app",
+  "Tailwind CSS": "app",
+  Bootstrap: "app",
+  "Chart.js": "app",
+  Markdown: "app",
+  "Node.js": "api",
+  NestJS: "api",
+  Express: "api",
+  Python: "api",
+  FastAPI: "api",
+  "Socket.io": "api",
+  WebRTC: "api",
+  Puppeteer: "api",
+  JWT: "api",
+  NextAuth: "api",
+  "REST APIs": "api",
+  OpenAI: "ai",
+  GPT: "ai",
+  Gemini: "ai",
+  Claude: "ai",
+  LangChain: "ai",
+  LLaMA: "ai",
+  "Automatic Speech Recognition": "ai",
+  PostgreSQL: "data",
+  MongoDB: "data",
+  MySQL: "data",
+  SQL: "data",
+  DynamoDB: "data",
+  Elasticsearch: "data",
+  Qdrant: "data",
+  Prisma: "data",
+  Stripe: "data",
+  Mapbox: "data",
+  AWS: "data",
+  "AWS Amplify": "data",
+  Vercel: "data",
+  WordPress: "data",
+  GoHighLevel: "data",
+};
+
+export const layerTitles: Record<StackLayer, string> = {
+  app: "App",
+  api: "API",
+  ai: "AI",
+  data: "Data & services",
+};
+
+/** simple-icons glyphs used here, so the icon route can serve each one as a static SVG. */
+export const stackIconTools: SimpleIcon[] = Object.values(stackLogos).filter(
+  (l): l is SimpleIcon => "path" in l,
+);

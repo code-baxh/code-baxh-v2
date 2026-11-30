@@ -115,6 +115,14 @@
     radial-gradient(40% 50% at 18% 12%, var(--glow-b), transparent 70%);
 }
 
+/* Faint engineering grid behind the generated project and AI diagrams (always on a dark panel). */
+.blueprint {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
 /* ---------- Components ---------- */
 .eyebrow {
   font-family: var(--font-mono);
