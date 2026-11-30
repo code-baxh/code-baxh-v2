@@ -31,7 +31,7 @@ export const site = {
   },
   contact: {
     /** Inbox that receives contact-form enquiries. Not shown on the site. CONTACT_TO_EMAIL overrides it. */
-    enquiriesEmail: "baxhcode@gmail.com",
+    enquiriesEmail: "code.baxh@gmail.com",
     /** Shown in the footer and contact card, and as Organization contactPoints. */
     phones: [
       { country: "United States", number: "+1 364 999 7842" },
