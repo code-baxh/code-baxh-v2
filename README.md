@@ -24,7 +24,7 @@ pnpm build
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | yes | Canonical URLs, sitemap, Open Graph |
-| `CONTACT_TO_EMAIL` | no | Overrides the enquiry inbox. Default is `baxhcode@gmail.com`, set in `src/config/site.ts` |
+| `CONTACT_TO_EMAIL` | no | Overrides the enquiry inbox. Default is `code.baxh@gmail.com`, set in `src/config/site.ts` |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | one of | Gmail SMTP: `smtp.gmail.com`, `465`, the Gmail address and a Google app password |
 | `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` | one of | Resend instead of SMTP; needs a verified sending domain |
 | `NEXT_PUBLIC_TURNSTILE_ENABLED`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | no | Cloudflare Turnstile on the contact form |
