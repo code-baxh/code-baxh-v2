@@ -27,7 +27,8 @@ import { cn } from "@/lib/utils";
 
 const trust = [
   { value: upworkProfile.badge, label: `Our founder on Upwork, with ${upworkProfile.jobSuccess} Job Success` },
-  { value: "6+ years", label: "Delivering production software" },
+  // Bilal has delivered client software on Upwork since 2018.
+  { value: "8+ years", label: "Delivering production software" },
   { value: "End to end", label: "Product, design, engineering, AI, QA and DevOps in one team" },
   { value: "Worldwide", label: "Clients across Europe, the US, Canada and the UAE" },
 ];
