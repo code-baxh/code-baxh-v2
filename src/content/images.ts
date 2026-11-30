@@ -6,14 +6,9 @@
  */
 export const images = {
   // Supplied by the company
-  globalNetwork: { src: "/images/global-network.jpg", alt: "Hands on a laptop and tablet beneath a glowing digital globe" },
-  webDev: { src: "/images/web-development.jpg", alt: "A developer at a laptop with web development icons overlaid" },
   laptopCode: { src: "/images/laptop-code.jpg", alt: "Hands typing on a laptop that shows colourful code, with warm lights behind" },
   keyboardCode: { src: "/images/keyboard-code.jpg", alt: "A hand on a laptop keyboard with HTML code reflected across it" },
   monitorsCode: { src: "/images/monitors-code.jpg", alt: "Two monitors showing source code in a dimly lit room" },
-  saas: { src: "/images/saas-development.jpg", alt: "A laptop showing a SaaS dashboard, with icons for code, cloud, data, users and analytics" },
-  agenticAi: { src: "/images/agentic-ai.jpg", alt: "A glowing Agentic AI node connected to a network of tools" },
-  aiAgents: { src: "/images/ai-agents.jpg", alt: "A hand pointing at a transparent AI agents dashboard above a laptop" },
   phpCode: { src: "/images/php-code.jpg", alt: "Close-up of server-side code on a dark screen" },
   jsCode: { src: "/images/js-code.jpg", alt: "Close-up of JavaScript code on a screen" },
   codeBokeh: { src: "/images/code-bokeh.jpg", alt: "Source code on a screen with soft lights in the background" },
@@ -34,9 +29,9 @@ export type ImageKey = keyof typeof images;
 
 /** Photo used for each service on cards and detail pages. */
 export const serviceImage: Record<string, ImageKey> = {
-  "saas-development": "saas",
+  "saas-development": "dashboard",
   "mvp-development": "laptopCode",
-  "web-development": "webDev",
+  "web-development": "codeBokeh",
   "nextjs-development": "jsCode",
   "mobile-app-development": "mobile",
   "api-backend-development": "phpCode",
@@ -47,40 +42,42 @@ export const serviceImage: Record<string, ImageKey> = {
   "qa-testing": "jsCode",
   "requirements-documentation": "keyboardCode",
   "support-hypercare": "ide",
-  "ai-strategy-consulting": "globalNetwork",
+  "ai-strategy-consulting": "neural",
   "ai-integration": "monitorsCode",
   "rag-knowledge-assistants": "ide",
   "ai-chatbot-development": "codeBokeh",
-  "ai-agent-development": "aiAgents",
-  "voice-call-ai": "globalNetwork",
+  "ai-agent-development": "aiChip",
+  "voice-call-ai": "phone",
   "llm-evaluation-guardrails": "chipGlow",
   "llm-cost-optimisation": "circuit",
 };
 
-/** One distinct photo per case study, so the work grid never repeats an image. */
-export const caseStudyImage: Record<string, ImageKey> = {
-  "gis-zoning-saas": "globalNetwork",
-  "legal-contract-ai": "aiAgents",
-  "multi-tenant-saas-mvp": "servers",
-  "omnichannel-messaging-saas": "phone",
-  "home-equity-fintech-saas": "dashboard",
-  "ai-call-analysis": "chipGlow",
-  "ai-business-consultant-chatbot": "codeBokeh",
-  "redeemx-admin-dashboard": "ide",
-  "landlord-academy-lms": "laptopCode",
-  "mydasma-wedding-platform": "mobile",
-  "transit-rewards-app": "keyboardCode",
-  "fika-wall-art-ecommerce": "webDev",
-  "chattin-realtime-chat": "monitorsCode",
-  "snippetz-code-learning": "jsCode",
-  "prowire-marketplace": "phpCode",
+/**
+ * Real screenshots of live client products, taken in November 2026, for case studies whose
+ * client agreed to be named. Client logos are blurred and no URL is shown anywhere, by
+ * Bilal's rule. Case studies without one get a generated architecture visual built from
+ * their tech stack (components/art/project-visual.tsx), never a stock photo.
+ */
+export const projectScreenshots: Partial<Record<string, { src: string; alt: string }>> = {
+  "omnichannel-messaging-saas": {
+    src: "/images/work/omnichannel-messaging-saas.jpg",
+    alt: "Home page of the live product, with chat messages around a live conversation view",
+  },
+  "ai-call-analysis": {
+    src: "/images/work/ai-call-analysis.jpg",
+    alt: "Home page of the live product, asking whether you want more calls to convert into appointments",
+  },
+  "transit-rewards-app": {
+    src: "/images/work/transit-rewards-app.jpg",
+    alt: "Home page of the live product, showing the rider app's rewards dashboard on a phone",
+  },
 };
 
 /** Preferred cover photos per blog category. Covers are assigned in src/lib/blog.ts so a page never repeats one. */
 export const blogPools: Record<string, ImageKey[]> = {
-  AI: ["agenticAi", "aiChip", "aiAgents", "chipGlow", "neural", "robot"],
-  SaaS: ["saas", "dashboard", "servers", "monitorsCode"],
-  Web: ["webDev", "laptopCode", "jsCode", "phpCode", "codeBokeh", "ide", "keyboardCode"],
+  AI: ["aiChip", "chipGlow", "neural", "robot", "circuit"],
+  SaaS: ["dashboard", "servers", "monitorsCode", "ide"],
+  Web: ["laptopCode", "jsCode", "phpCode", "codeBokeh", "ide", "keyboardCode"],
   Mobile: ["mobile", "phone"],
-  Business: ["globalNetwork", "dashboard", "keyboardCode", "laptopCode"],
+  Business: ["dashboard", "keyboardCode", "laptopCode", "codeBokeh"],
 };

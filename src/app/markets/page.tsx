@@ -24,7 +24,7 @@ export default function MarketsPage() {
         eyebrow="Markets"
         title="Software and AI development for clients around the world."
         lead="We work with companies across the United States, Europe and the UAE, and deliver worldwide. Each page covers contracts, data rules, working hours and the integrations that matter in that market."
-        image="globalNetwork"
+        image="servers"
       />
 
       <Section>

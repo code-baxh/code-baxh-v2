@@ -43,7 +43,7 @@ export default async function MarketPage({ params }: PageProps<"/markets/[slug]"
         eyebrow={m.eyebrow}
         title={m.headline}
         lead={m.lead}
-        image="globalNetwork"
+        image="servers"
       >
         <ButtonLink href="/start-a-project">Start a project</ButtonLink>
       </PageHero>
