@@ -3,7 +3,7 @@ title: "PostgreSQL vs MongoDB: which database should you choose?"
 metaTitle: "PostgreSQL vs MongoDB (2026): Which Database to Choose?"
 description: "PostgreSQL vs MongoDB in 2026: data model, transactions, JSON, vector search, scaling and licensing compared, with a clear verdict on when each one wins."
 date: "2026-07-02"
-updated: "2026-11-26"
+updated: "2026-11-30"
 author: "bilal-khursheed"
 category: "SaaS"
 tags: ["postgresql", "mongodb", "databases", "backend", "saas"]
@@ -11,7 +11,7 @@ cover: ""
 service: "api-backend-development"
 ---
 
-**For most new products, start with PostgreSQL.** It gives you enforced relationships, SQL joins and mature transactions, and its `jsonb` type covers most of the "flexible schema" cases that used to push teams towards MongoDB. **Choose MongoDB when your data really is a set of self-contained documents** that you read and write whole, when records vary a lot in shape, or when you want sharding built into the database. Both are mature and actively developed: [PostgreSQL 19 was released on 19 November 2026](https://www.postgresql.org/about/news/postgresql-19-released-3449/), and [MongoDB 9.0 shipped on 28 September 2026](https://www.mongodb.com/docs/manual/release-notes/9.0/).
+**For most new products, start with PostgreSQL.** It gives you enforced relationships, SQL joins and mature transactions. Its `jsonb` type (binary JSON that you can index and query) covers most of the "flexible schema" cases that used to push teams towards MongoDB. **Choose MongoDB when your data really is a set of self-contained documents** that you read and write whole. It also fits when records vary a lot in shape, or when you want sharding (splitting data across servers) built into the database. Both are mature and actively developed: [PostgreSQL 19 was released on 19 November 2026](https://www.postgresql.org/about/news/postgresql-19-released-3449/), and [MongoDB 9.0 shipped on 28 September 2026](https://www.mongodb.com/docs/manual/release-notes/9.0/).
 
 ## PostgreSQL vs MongoDB at a glance
 
@@ -36,33 +36,33 @@ service: "api-backend-development"
 
 PostgreSQL splits data into tables and joins it back together when you read it. MongoDB stores related data inside one document, so a single read returns everything.
 
-MongoDB's own [guidance on embedding vs referencing](https://www.mongodb.com/docs/manual/data-modeling/concepts/embedding-vs-references/) sums up the decision: embed data that is queried or updated together, and reference it (store an ID and look it up) when the child side has high cardinality, grows without bound, or exists on its own. Each BSON document must also stay within [16 MB](https://www.mongodb.com/docs/manual/core/transactions-production-consideration/).
+MongoDB's own [guidance on embedding vs referencing](https://www.mongodb.com/docs/manual/data-modeling/concepts/embedding-vs-references/) sums up the decision. Embed data that you query or update together. Reference it (store an ID and look it up) when the child side has high cardinality (many records per parent), grows without limit, or exists on its own. Each BSON document (MongoDB's binary form of JSON) must also stay within [16 MB](https://www.mongodb.com/docs/manual/core/transactions-production-consideration/).
 
-If most of your core data embeds naturally, such as a listing with its images or a message with its reactions, MongoDB fits and saves you joins. If most of it is referenced, such as users in teams that own projects billed through subscriptions, you'd be rebuilding relational modelling without foreign keys.
+Some data embeds naturally, such as a listing with its images or a message with its reactions. If most of your core data is like that, MongoDB fits and saves you joins. Other data is mostly referenced, such as users in teams that own projects billed through subscriptions. If most of yours is like that, you would be rebuilding relational modelling without foreign keys (links between records that the database enforces).
 
 ## When should you choose PostgreSQL?
 
-- **B2B SaaS**, where accounts, users, roles, subscriptions and invoices all reference each other.
-- **Money or stock**: billing, ledgers, bookings and inventory, where several rows must change together or not at all.
-- **Reporting and admin dashboards** that need ad hoc joins, `GROUP BY` and window functions.
-- **Multi-tenant products** that want isolation enforced inside the database.
-- **AI features over business data**, with embeddings stored next to the rows they describe.
-- **Hosting choice**: one open engine sold by every major cloud and several specialists.
+- B2B SaaS, where accounts, users, roles, subscriptions and invoices all reference each other.
+- Money or stock: billing, ledgers, bookings and inventory, where several rows must change together or not at all.
+- Reporting and admin dashboards that need ad hoc joins, `GROUP BY` and window functions (such as running totals and rankings).
+- Multi-tenant products (many customers sharing one app) that want the database to enforce isolation between them.
+- AI features over business data, with embeddings (lists of numbers that capture meaning) stored next to the rows they describe.
+- Freedom to choose a host: every major cloud and several specialists offer the same open-source engine.
 
 ## When should you choose MongoDB?
 
-- **Catalogues with varied attributes**, where a sofa and a pair of trainers need different fields.
-- **Content, messages and events** written once and read whole: chat, activity feeds, logs, device payloads.
-- **Mobile and real-time apps** where one document maps neatly to one screen.
-- **Early prototypes** whose shape changes weekly, provided you add validation once it settles.
-- **Data you expect to outgrow one server**, where built-in sharding avoids a re-platform later.
-- **Teams with deep MongoDB experience**, which is a fair tie-breaker.
+- Catalogues with varied attributes, where a sofa and a pair of trainers need different fields.
+- Content, messages and events written once and read whole: chat, activity feeds, logs, data sent from devices.
+- Mobile and real-time apps where one document maps neatly to one screen.
+- Early prototypes whose shape changes weekly, provided you add validation once it settles.
+- Data you expect to outgrow one server, where built-in sharding saves moving to a new platform later.
+- Teams with deep MongoDB experience, which can fairly settle the choice when other factors are even.
 
 ## The same data, both ways
 
-One SaaS account with its users, subscription and per-plan settings, plus a query listing active Pro accounts and their user counts.
+Here is one SaaS account with its users, subscription and per-plan settings, plus a query that lists active Pro accounts and their user counts.
 
-**PostgreSQL:** three tables with constraints, and a GIN-indexed `jsonb` column for settings that vary by plan.
+**PostgreSQL:** three tables with constraints, plus a `jsonb` column for settings that vary by plan. A GIN index (a type of index that can search inside JSON values) covers that column.
 
 ```sql
 CREATE TABLE accounts (
@@ -104,9 +104,9 @@ FROM subscriptions
 WHERE settings @> '{"features": {"sso": true}}';
 ```
 
-A `jsonb_path_ops` index supports the containment operator `@>` and jsonpath matches, and is usually smaller than the default `jsonb_ops` class, which adds key-exists operators such as `?` ([PostgreSQL docs](https://www.postgresql.org/docs/current/datatype-json.html)).
+A `jsonb_path_ops` index supports the containment operator `@>` ("does this JSON contain that JSON?") and jsonpath matches. It is usually smaller than the default `jsonb_ops` class, which also supports key-exists operators such as `?` ([PostgreSQL docs](https://www.postgresql.org/docs/current/datatype-json.html)).
 
-**MongoDB:** one document per account with the subscription and users embedded, and a validator once the shape settles.
+**MongoDB:** one document per account, with the subscription and users embedded inside it. A validator checks the shape once it settles.
 
 ```js
 db.createCollection("accounts", {
@@ -157,42 +157,46 @@ db.accounts.aggregate([
 ]);
 ```
 
-PostgreSQL needs a join, but it guarantees every user belongs to a real account and every status is valid. MongoDB returns the whole account in one read, but the embedded `users` array only makes sense while it stays small. Once you query users across accounts, they move to their own collection and you use [`$lookup`](https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/), a left outer join that MongoDB's docs warn performs poorly without an index on the foreign field.
+PostgreSQL needs a join, but it guarantees every user belongs to a real account and every status is valid. MongoDB returns the whole account in one read, but the embedded `users` array only makes sense while it stays small. Once you query users across accounts, they move to their own collection and you join them back with [`$lookup`](https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/). This is a left outer join, and MongoDB's docs warn that it performs poorly without an index on the foreign field.
 
 ## How do transactions and consistency compare?
 
-In PostgreSQL every statement runs in a transaction, one `BEGIN … COMMIT` can span any number of tables, and constraints are checked as part of it.
+You can trust both with money. PostgreSQL's safety is automatic. MongoDB's depends on document design and on using sessions for multi-document writes.
 
-In MongoDB a write to a single document is always atomic, which is why embedding matters: if everything that must change together lives in one document, you don't need a transaction. Multi-document ACID transactions arrived in [MongoDB 4.0 for replica sets and 4.2 for sharded clusters](https://www.mongodb.com/company/newsroom/press-releases/mongodb-42-adds-distributed-transactions-field-level-encryption-updated-kubernetes-operator-and-more-to-the-leading-modern-general-purpose-database). By default a transaction must finish in [under one minute](https://www.mongodb.com/docs/manual/core/transactions-production-consideration/) or it is aborted, and 9.0 caps concurrently open transactions from clients at 10,000 by default.
+In PostgreSQL every statement runs in a transaction. One `BEGIN … COMMIT` block can span any number of tables, and the database checks constraints as part of it.
 
-MongoDB has also narrowed the schema gap. Collections can reject documents that fail a `$jsonSchema` validator, and the [9.0 release notes](https://www.mongodb.com/docs/manual/release-notes/9.0/) add a `constraint` validation level that guarantees every document in the collection satisfies the rules, not just new writes.
+In MongoDB a write to a single document is always atomic (it happens completely or not at all). That is why embedding matters. If everything that must change together lives in one document, you don't need a transaction.
 
-Both can be trusted with money. PostgreSQL's safety is automatic; MongoDB's depends on document design and on using sessions for multi-document writes.
+Multi-document ACID transactions (all-or-nothing changes that stay consistent if something fails) arrived in [MongoDB 4.0 for replica sets and 4.2 for sharded clusters](https://www.mongodb.com/company/newsroom/press-releases/mongodb-42-adds-distributed-transactions-field-level-encryption-updated-kubernetes-operator-and-more-to-the-leading-modern-general-purpose-database). A replica set is a group of servers that keep copies of the same data, and a sharded cluster spreads data across several replica sets. By default a transaction must finish in [under one minute](https://www.mongodb.com/docs/manual/core/transactions-production-consideration/) or MongoDB aborts it. In 9.0, the default limit is 10,000 open transactions from clients at the same time.
+
+MongoDB has also narrowed the schema gap. Collections can reject documents that fail a `$jsonSchema` validator. The [9.0 release notes](https://www.mongodb.com/docs/manual/release-notes/9.0/) add a `constraint` validation level, which guarantees that every document in the collection meets the rules, not just new writes.
 
 ## Which is faster, PostgreSQL or MongoDB?
 
-Neither, in general. Published benchmarks often pit a vendor-tuned database against one on defaults, or a single-document read in MongoDB against a multi-table join in PostgreSQL, which measures data modelling, not engines. Durability settings (MongoDB's write concern, PostgreSQL's `synchronous_commit`), memory, indexes and the ORM layer usually matter more.
+Neither, in general. Published benchmarks often compare a vendor-tuned database with one on default settings. They also often compare a single-document read in MongoDB with a multi-table join in PostgreSQL. That measures data modelling, not engines. Other factors usually matter more: durability settings (MongoDB's write concern, PostgreSQL's `synchronous_commit`), memory, indexes and the ORM layer (the library that turns your code into queries).
 
-What holds up in practice: MongoDB does well fetching one embedded document by an indexed key, because there's nothing to join. PostgreSQL does well on relational queries, aggregates and reporting. Both slow down with missing indexes and N+1 query patterns.
+In practice, MongoDB does well fetching one embedded document by an indexed key, because there's nothing to join. PostgreSQL does well on relational queries, aggregates and reporting. Both slow down with missing indexes and N+1 query patterns (one query per item in a list, instead of one query for the whole list).
 
-The reliable test is your own: load realistic volumes and run your five most frequent queries and your heaviest report on both before you commit.
+The reliable test is your own. Load realistic volumes of data, then run your five most frequent queries and your heaviest report on both before you decide.
 
 ## How do PostgreSQL and MongoDB scale?
 
-**PostgreSQL** scales up first: a well-sized server with connection pooling carries most products a long way. Streaming replicas take read-only traffic, and declarative partitioning by range, list or hash keeps very large tables manageable and makes dropping old data cheap. When writes outgrow one server, the open-source Citus extension shards tables across nodes.
+**PostgreSQL** scales up first, which means moving to a bigger server. A well-sized server with connection pooling (reusing a small set of open connections) can support most products through a lot of growth.
 
-**MongoDB** runs as a replica set for high availability and adds [native sharding](https://www.mongodb.com/docs/manual/sharding/) when one replica set isn't enough. Data is split across shards by a shard key, and `mongos` routers send each query to the right shard. Since 5.0 you can reshard a collection by changing its key, but the key still decides whether queries hit one shard or all of them.
+Streaming replicas (copies kept up to date from the main server) take read-only traffic. Declarative partitioning splits a very large table into smaller pieces by range, list or hash. That keeps the table manageable and makes dropping old data cheap. When writes outgrow one server, the open-source Citus extension shards tables across several servers.
 
-Most products never need sharding, and sharding early adds work for no benefit. If you will need it, MongoDB's is built in; PostgreSQL's relies on an extension or a specialist service.
+**MongoDB** runs as a replica set for high availability, so the database keeps running if one server fails. It adds [native sharding](https://www.mongodb.com/docs/manual/sharding/) when one replica set isn't enough. A shard key decides how data is split across shards, and `mongos` routers send each query to the right shard. Since 5.0 you can reshard a collection by changing its key. The key still decides whether a query hits one shard or all of them.
+
+Most products never need sharding, and sharding early adds work for no benefit. If you will need it, MongoDB has it built in. PostgreSQL relies on an extension or a specialist service.
 
 ## Which is better for AI and vector search?
 
-Both handle vector search well enough for most semantic search and retrieval-augmented generation (RAG) features, so the choice usually follows your main database.
+Both handle vector search (finding records with similar meaning) well enough for most semantic search features. The same goes for retrieval-augmented generation (RAG), where an AI model answers from your own documents. So the choice usually follows your main database.
 
-- **PostgreSQL** uses [pgvector](https://github.com/pgvector/pgvector), an open-source extension with HNSW and IVFFlat indexes. Embeddings sit in an ordinary column, so you can join them with relational data and keep ACID guarantees, replication and point-in-time recovery. Indexes cover up to 2,000 dimensions for `vector` and 4,000 for `halfvec`, so check your embedding model's output size. Filters apply after an approximate index scan; version 0.8.0 added iterative scans so filtered queries still return enough results.
-- **MongoDB** uses [MongoDB Vector Search](https://www.mongodb.com/docs/atlas/atlas-vector-search/vector-search-overview/) through a `$vectorSearch` stage, with HNSW-based approximate search, exact search, pre-filtering on indexed fields and embeddings of up to 8,192 dimensions. It began on Atlas; Search and Vector Search for self-managed deployments reached [general availability on 30 June 2026](https://www.mongodb.com/docs/search/self-managed/current/release-notes/).
+- **PostgreSQL** uses [pgvector](https://github.com/pgvector/pgvector), an open-source extension with HNSW and IVFFlat indexes (two kinds of fast, approximate search index). Embeddings sit in an ordinary column. You can join them with relational data and keep ACID guarantees, replication and point-in-time recovery. Indexes cover up to 2,000 dimensions for `vector` and 4,000 for `halfvec`, so check your embedding model's output size. Filters apply after an approximate index scan. Version 0.8.0 added iterative scans, so filtered queries still return enough results.
+- **MongoDB** uses [MongoDB Vector Search](https://www.mongodb.com/docs/atlas/atlas-vector-search/vector-search-overview/) through a `$vectorSearch` stage. It offers HNSW-based approximate search, exact search, pre-filtering on indexed fields, and embeddings of up to 8,192 dimensions. It began on Atlas (MongoDB's managed cloud service). Search and Vector Search for self-managed deployments reached [general availability on 30 June 2026](https://www.mongodb.com/docs/search/self-managed/current/release-notes/).
 
-Chunking, retrieval quality and evaluation matter more than the database; see [building a RAG pipeline](/blog/building-a-rag-pipeline).
+Chunking (how you split documents into pieces), retrieval quality and evaluation matter more than the database. For more on these, see [building a RAG pipeline](/blog/building-a-rag-pipeline).
 
 ## Which is better for a multi-tenant SaaS product?
 
@@ -206,7 +210,7 @@ Chunking, retrieval quality and evaluation matter more than the database; see [b
 | One schema or database per tenant | Schema per tenant; every migration runs once per schema | Database per tenant, with the same collections in each |
 | Dedicated server per tenant | Separate instance, usually for enterprise or data-residency deals | Dedicated cluster, for the same reasons |
 
-Most SaaS products start on the shared model because it is the cheapest to run and to migrate. The other two buy stricter isolation and simpler per-tenant restores, at the cost of more databases to run.
+Most SaaS products start on the shared model because it is the cheapest to run and to migrate. The other two give you stricter isolation and simpler per-tenant restores, at the cost of more databases to run.
 
 ### Row-level security in PostgreSQL
 
@@ -220,11 +224,11 @@ CREATE POLICY tenant_isolation ON projects
 SELECT set_config('app.tenant_id', '0190f3c2-7b1a-7c3e-9a51-2f6d8e4b1a20', true);
 ```
 
-With RLS on and no matching policy, access is denied by default. Table owners and superusers bypass RLS unless you use `FORCE ROW LEVEL SECURITY`, so connect your app as a separate role ([PostgreSQL docs](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)). The `true` in `set_config` keeps the tenant setting local to the current transaction ([PostgreSQL docs](https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADMIN-SET)). Run each request's queries inside one transaction, so the setting cannot carry over to the next request when a pooler such as PgBouncer hands the same connection to someone else.
+With RLS on and no matching policy, the database denies access by default. Table owners and superusers bypass RLS unless you use `FORCE ROW LEVEL SECURITY`, so connect your app as a separate role ([PostgreSQL docs](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)). The `true` in `set_config` keeps the tenant setting local to the current transaction ([PostgreSQL docs](https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADMIN-SET)). Run each request's queries inside one transaction, so the setting cannot carry over to the next request when a pooler such as PgBouncer hands the same connection to someone else.
 
 ### Tenant isolation in MongoDB
 
-MongoDB's access control works at the database and collection level, so isolation inside a shared collection lives in your application: a `tenantId` on every document, indexes that start with it, and one data-access layer that adds the filter to every query.
+MongoDB's access control works at the database and collection level. Inside a shared collection, isolation is up to your application. That means a `tenantId` on every document, indexes that start with it, and one data-access layer that adds the filter to every query.
 
 ```js
 db.projects.createIndex({ tenantId: 1, updatedAt: -1 });
@@ -248,20 +252,24 @@ Our founder spent September to November 2026 on a K-12 tutoring service built on
 
 The [PostgreSQL Licence](https://www.postgresql.org/about/licence) is "a liberal Open Source license, similar to the BSD or MIT licenses", so you can run, modify, embed and resell it.
 
-MongoDB releases since 16 October 2018 use MongoDB's [Server Side Public License](https://www.mongodb.com/legal/licensing/community-edition). [Section 13 of the SSPL](https://www.mongodb.com/legal/licensing/server-side-public-license) says that if you make the program's functionality available to third parties as a service, you must publish the source code of your whole service stack, including management, monitoring, backup and hosting software. If you plan to host MongoDB for customers, expose database-like features, or ship it inside software you sell, get legal advice, or use Atlas or a commercial licence through Enterprise Advanced.
+MongoDB releases since 16 October 2018 use MongoDB's [Server Side Public License](https://www.mongodb.com/legal/licensing/community-edition) (SSPL). [Section 13 of the SSPL](https://www.mongodb.com/legal/licensing/server-side-public-license) says that if you offer the program's functionality to third parties as a service, you must publish the source code of your whole service stack. That includes management, monitoring, backup and hosting software.
 
-[MongoDB Atlas](https://www.mongodb.com/pricing) lists these tiers at the time of writing (November 2026): Free with 512 MB of storage, Flex at up to $30 a month for development, and Dedicated from $56.94 a month for production. Managed PostgreSQL comes from Amazon, Google Cloud, Azure, Neon, Supabase and others, so you can change provider without changing engine. For either database, the bill is driven by compute, storage, replicas, backups and cross-region traffic; our guide on [where to host a SaaS](/blog/where-to-host-saas-aws-vercel-render) covers those trade-offs.
+If you plan to host MongoDB for customers, expose database-like features or ship it inside software you sell, get legal advice. The other options are to use Atlas or to buy a commercial licence through Enterprise Advanced.
+
+[MongoDB Atlas](https://www.mongodb.com/pricing) lists these tiers at the time of writing (November 2026). Free has 512 MB of storage. Flex costs up to $30 a month and is meant for development. Dedicated starts at $56.94 a month and is meant for production.
+
+Managed PostgreSQL comes from Amazon, Google Cloud, Azure, Neon, Supabase and others, so you can change provider without changing engine. For either database, compute, storage, replicas, backups and cross-region traffic drive the bill. Our guide on [where to host a SaaS](/blog/where-to-host-saas-aws-vercel-render) covers those trade-offs.
 
 ## Can you migrate between PostgreSQL and MongoDB?
 
 Yes, but treat it as a project, not an export. From MongoDB to PostgreSQL, the hard parts are:
 
-- **Embedded documents to tables.** Each embedded array becomes a child table, and varied documents need nullable columns or a `jsonb` column.
-- **Inconsistent history.** Fields with mixed types and spellings must be cleaned before constraints accept them.
-- **ObjectIds.** These 12-byte IDs embed a creation timestamp. Keep the old value in a lookup column so references can be rewritten, and consider `uuidv7()` for new keys, since [PostgreSQL 18's UUIDv7](https://www.postgresql.org/about/news/postgresql-18-released-3142/) values are also time-ordered.
+- **Embedded documents to tables.** Each embedded array becomes a child table. Varied documents need nullable columns (columns that can be left empty) or a `jsonb` column.
+- **Inconsistent history.** You must clean fields with mixed types and spellings before constraints will accept them.
+- **ObjectIds.** MongoDB's default 12-byte IDs embed a creation timestamp. Keep the old value in a lookup column so you can rewrite references. For new keys, consider `uuidv7()`, since [PostgreSQL 18's UUIDv7](https://www.postgresql.org/about/news/postgresql-18-released-3142/) values are also time-ordered.
 - **Transactions and app logic.** Code that relied on single-document atomicity needs explicit transactions, and aggregation pipelines become SQL.
 
-A practical route is to land exported documents in a `jsonb` staging table, then shred them with [`JSON_TABLE`, added in PostgreSQL 17](https://www.postgresql.org/about/news/postgresql-17-released-2936/):
+A practical route is to load exported documents into a `jsonb` staging table (a table that holds the raw import). Then split them into rows and columns with [`JSON_TABLE`, added in PostgreSQL 17](https://www.postgresql.org/about/news/postgresql-17-released-2936/):
 
 ```sql
 CREATE TABLE staging_accounts (doc jsonb NOT NULL);
@@ -274,38 +282,42 @@ FROM staging_accounts r,
                 role  text PATH '$.role')) AS u;
 ```
 
-Exported `_id` values arrive as Extended JSON, such as `{"$oid": "..."}`, so read them with `doc->'_id'->>'$oid'`. Then move traffic over gradually, comparing results before you switch off the old system. Going the other way, the main work is deciding what to embed and rebuilding your constraints in application code.
+Exported `_id` values arrive as Extended JSON (JSON with MongoDB type markers), such as `{"$oid": "..."}`, so read them with `doc->'_id'->>'$oid'`. Then move traffic over gradually, comparing results before you switch off the old system. If you move from PostgreSQL to MongoDB, the main work is deciding what to embed and rebuilding your constraints in application code.
 
 ## A decision checklist
 
-1. Can you sketch your core entities as tables with relationships? Lean PostgreSQL.
+1. Can you sketch your core entities as tables with relationships? Lean towards PostgreSQL.
 2. Do you mostly read and write one self-contained record at a time, such as a listing, message or event? MongoDB fits.
-3. Will money, stock or permissions change across several records at once? Lean PostgreSQL.
+3. Will money, stock or permissions change across several records at once? Lean towards PostgreSQL.
 4. Does record structure vary by customer or category in ways you can't predict? MongoDB, or PostgreSQL with `jsonb`.
-5. Will people need ad hoc reports with joins and aggregates? Lean PostgreSQL.
+5. Will people need ad hoc reports with joins and aggregates? Lean towards PostgreSQL.
 6. Do you honestly expect to outgrow one large server within two years? Compare MongoDB sharding with PostgreSQL plus Citus.
 7. Will you host the database for customers or ship it inside your product? Check the licence first.
 8. What does your team already run well in production? Give that real weight.
 
 ## From our builds
 
-We've shipped production systems on both. On PostgreSQL, we built a [multi-tenant SaaS MVP](/work/multi-tenant-saas-mvp) on Next.js, NestJS, PostgreSQL, Stripe and AWS, and an [analytics-rich admin dashboard for e-commerce](/work/redeemx-admin-dashboard) on Next.js, PostgreSQL and Prisma. On MongoDB, we built a [wedding planning marketplace across web and mobile](/work/mydasma-wedding-platform), a mobile app that rewards greener commuting, a custom wall art e-commerce store, a [real-time chat app with public and private channels](/work/chattin-realtime-chat), and a GoHighLevel-integrated LMS backend for a landlord academy.
+We've shipped production systems on both. On PostgreSQL, we built a [multi-tenant SaaS MVP](/work/multi-tenant-saas-mvp) on Next.js, NestJS, PostgreSQL, Stripe and AWS. We also built an [analytics-rich admin dashboard for e-commerce](/work/redeemx-admin-dashboard) on Next.js, PostgreSQL and Prisma.
 
-Some products use both. Our founder worked as an engineer on a [GIS zoning SaaS](/work/gis-zoning-saas), built by another company, whose stack includes PostgreSQL and MongoDB side by side.
+On MongoDB, we built a [wedding planning marketplace across web and mobile](/work/mydasma-wedding-platform), a mobile app that rewards greener commuting and a custom wall art e-commerce store. We also built a [real-time chat app with public and private channels](/work/chattin-realtime-chat) and a GoHighLevel-integrated LMS (learning management system) backend for a landlord academy.
+
+Some products use both. Our founder worked as an engineer on a [GIS zoning SaaS](/work/gis-zoning-saas), a mapping product built by another company. Its stack includes PostgreSQL and MongoDB side by side.
 
 ## How we choose
 
-We start from access patterns, not brands: core entities, the most frequent reads and writes, reporting needs and the tenancy model. Relational, transactional products get PostgreSQL; products made of self-contained, varied documents get MongoDB. For a second opinion on your data model, see our [API and backend development service](/services/api-backend-development) or [tell us about your project](/start-a-project).
+We start from access patterns, not brands. We look at the core entities, the most frequent reads and writes, reporting needs and the tenancy model. Relational, transactional products get PostgreSQL. Products made of self-contained, varied documents get MongoDB.
+
+For a second opinion on your data model, see our [API and backend development service](/services/api-backend-development) or [tell us about your project](/start-a-project).
 
 ## Frequently asked questions
 
 ### Is PostgreSQL or MongoDB better for a new product?
 
-For most new products, PostgreSQL is the safer default. Most business data is relational, PostgreSQL enforces relationships and transactions without extra design work, and its jsonb type covers fields that vary between records. MongoDB fits better when your data is made of self-contained documents that are read and written whole, or when you need built-in horizontal sharding.
+For most new products, PostgreSQL is the safer default. Most business data is relational. PostgreSQL enforces relationships and transactions without extra design work, and its jsonb type covers fields that vary between records. MongoDB fits better when your data is made of self-contained documents that you read and write whole, or when you need built-in horizontal sharding.
 
 ### Can PostgreSQL handle flexible JSON data like MongoDB?
 
-Yes, for most needs. PostgreSQL's jsonb type stores JSON in a binary format that GIN indexes can search, and PostgreSQL 17 added SQL/JSON functions such as JSON_TABLE. Keep core fields as typed columns and put the variable parts in a jsonb column, and you get document-style flexibility without losing joins, constraints or transactions.
+Yes, for most needs. PostgreSQL's jsonb type stores JSON in a binary format that GIN indexes can search. PostgreSQL 17 also added SQL/JSON functions such as JSON_TABLE. Keep core fields as typed columns and put the variable parts in a jsonb column. You then get document-style flexibility without losing joins, constraints or transactions.
 
 ### Which is faster, PostgreSQL or MongoDB?
 
@@ -325,20 +337,20 @@ PostgreSQL, for most products. Its row-level security makes the database refuse 
 
 ### Does Supabase or Prisma change the decision?
 
-Both lean towards PostgreSQL. Supabase is built on a full Postgres database with auth, storage and row-level security on top. Prisma ORM 7, the current stable version, supports PostgreSQL but not yet MongoDB, and Prisma's documentation tells MongoDB users to stay on Prisma ORM 6.19 for now.
+Both point towards PostgreSQL. Supabase is built on a full Postgres database with auth, storage and row-level security on top. Prisma ORM 7, the current stable version, supports PostgreSQL but not yet MongoDB. Prisma's documentation tells MongoDB users to stay on Prisma ORM 6.19 for now.
 
 ### Is MongoDB a SaaS product?
 
-No. MongoDB is a database you can download and run yourself. MongoDB Atlas is the company's fully managed cloud service, running on AWS, Google Cloud or Azure. A SaaS product can be built on MongoDB or PostgreSQL; the choice depends on your data, not your business model. If you meant Sass, the CSS preprocessor, it is unrelated: Sass styles web pages, while MongoDB stores data.
+No. MongoDB is a database you can download and run yourself. MongoDB Atlas is the company's fully managed cloud service, running on AWS, Google Cloud or Azure. You can build a SaaS product on MongoDB or PostgreSQL. The choice depends on your data, not your business model. If you meant Sass, the CSS preprocessor, it is unrelated. Sass styles web pages, while MongoDB stores data.
 
 ### Is MongoDB free to use?
 
-MongoDB Community Server is free to download and use under the Server Side Public License. That licence requires you to publish your whole service's source code if you offer MongoDB's functionality to others as a service, which matters if you host or resell it. MongoDB Atlas has a free tier with 512 MB of storage at the time of writing (November 2026).
+MongoDB Community Server is free to download and use under the Server Side Public License. If you offer MongoDB's functionality to others as a service, that licence requires you to publish your whole service's source code. This matters if you host or resell it. MongoDB Atlas has a free tier with 512 MB of storage at the time of writing (November 2026).
 
 ### Can you migrate from MongoDB to PostgreSQL?
 
-Yes, but plan it as a project rather than an export. Embedded arrays become child tables, inconsistent fields need cleaning, ObjectIds need mapping to new keys, and code that relied on single-document atomicity needs explicit transactions. A practical route is loading documents into a jsonb staging table, normalising them with JSON_TABLE, then moving traffic over gradually.
+Yes, but plan it as a project rather than an export. Embedded arrays become child tables, and inconsistent fields need cleaning. ObjectIds need mapping to new keys, and code that relied on single-document atomicity needs explicit transactions. A practical route is to load documents into a jsonb staging table and normalise them with JSON_TABLE. Then move traffic over gradually.
 
 ### Which is better for AI and vector search?
 
-Both are capable, so the best choice is usually the database you already use. PostgreSQL adds vector search through the pgvector extension, keeping embeddings next to relational data. MongoDB offers Vector Search on Atlas and, since June 2026, on self-managed deployments. Check limits against your embedding model: pgvector indexes up to 2,000 dimensions for its standard vector type.
+Both are capable, so the best choice is usually the database you already use. PostgreSQL adds vector search through the pgvector extension, which keeps embeddings next to relational data. MongoDB offers Vector Search on Atlas and, since June 2026, on self-managed deployments. Check limits against your embedding model: pgvector indexes up to 2,000 dimensions for its standard vector type.

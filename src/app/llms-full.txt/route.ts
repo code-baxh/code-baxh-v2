@@ -79,9 +79,12 @@ export function GET() {
       `Author: ${author?.name ?? site.name}. Published ${p.date}, updated ${p.updated}.`,
       "",
       // Demote the article's own headings one level so they nest under its ### title,
-      // and drop interactive MDX components such as <AiReadinessAssessment />, which have no text form.
+      // drop interactive MDX components such as <AiReadinessAssessment />, which have no text form,
+      // and drop MDX comments: they hold editorial notes (e.g. {/* BILAL: ... */}) that pages never render.
       p.body
         .trim()
+        .replace(/^[ \t]*\{\/\*[\s\S]*?\*\/\}[ \t]*$\n?/gm, "")
+        .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
         .replace(/^(#{2,5}) /gm, "#$1 ")
         .replace(/^<[A-Z][A-Za-z]*\s*\/>\s*$\n?/gm, ""),
       "",

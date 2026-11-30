@@ -3,7 +3,7 @@ title: "How AI call analysis works for sales and support teams"
 metaTitle: "AI Call Analysis: How AI Analyzes Sales and Support Calls"
 description: "AI call analysis and call analytics explained: how AI analyzes phone calls, from recording and speech-to-text to diarization, LLM scoring, CRM sync and alerts."
 date: "2026-11-13"
-updated: "2026-11-26"
+updated: "2026-11-30"
 author: "bilal-khursheed"
 category: "AI"
 tags: ["voice ai", "call analysis", "speech recognition", "ai"]
@@ -11,7 +11,16 @@ cover: ""
 service: "voice-call-ai"
 ---
 
-AI call analysis, also sold as call analytics or conversation intelligence, turns phone and video calls into structured data in **six stages**: record the call with consent, transcribe it with speech-to-text, separate the speakers (diarization), analyze the transcript with a language model for summaries, intent, sentiment and QA scores, sync the results to your CRM, and raise **real-time alerts** on calls that need attention. Accuracy depends most on **audio quality** and **domain vocabulary**. We built this pipeline for a sales team's [AI call analysis platform](/work/ai-call-analysis), which transcribes calls, scores lead intent and flags hot leads in real time.
+AI call analysis turns phone and video calls into data your team can use. You may also see it sold as call analytics or conversation intelligence. It works in **six stages**:
+
+1. Record the call, with the caller's consent.
+2. Turn the speech into text.
+3. Work out who said what (diarization).
+4. Have a language model summarize the call and score intent, sentiment and quality.
+5. Send the results to your CRM.
+6. Alert someone in real time when a call needs attention.
+
+Accuracy depends most on **audio quality** and **domain vocabulary**. We built this pipeline for a sales team's [AI call analysis platform](/work/ai-call-analysis), which transcribes calls, scores lead intent and flags hot leads in real time.
 
 ## What does an AI call analysis pipeline look like?
 
@@ -26,26 +35,32 @@ AI call analysis, also sold as call analytics or conversation intelligence, turn
 
 ## Stage 1: Recording and consent
 
-Audio usually comes from your telephony or contact-center platform, a VoIP provider, or a meeting tool's recording API. The most useful technical choice is **dual-channel recording**: the rep on one channel, the customer on the other. It makes speaker separation nearly free and helps transcription when people talk over each other.
+Audio usually comes from your phone system or contact-center platform, a VoIP (internet calling) provider, or a meeting tool's recording API. The most useful technical choice is **dual-channel recording**: the rep on one channel, the customer on the other. It makes telling the speakers apart almost free, and it helps transcription when people talk over each other.
 
-Treat consent as part of the pipeline: play the recording notice, store whether consent was given with the recording, and skip analysis where it was not. Keep audio encrypted, with a retention period you have decided on.
+Treat consent as part of the pipeline. Play the recording notice, store the caller's consent with the recording, and skip analysis when the caller did not consent. Encrypt the audio, and decide in advance how long you will keep it.
 
 ## Stage 2: Speech-to-text
 
-Speech-to-text (automatic speech recognition, or ASR) turns audio into a transcript with word-level timestamps. Modern models are far more robust than older systems: the [Whisper paper](https://arxiv.org/abs/2212.04356) describes training on 680,000 hours of multilingual audio and reports that the resulting models approach human accuracy and robustness. Benchmarks are not your calls, though, so test candidate models on a sample of your own recordings.
+Speech-to-text (automatic speech recognition, or ASR) turns audio into a transcript with a timestamp on every word. Modern models cope with real-world audio far better than older systems.
 
-The first architectural choice is timing:
+The [Whisper paper](https://arxiv.org/abs/2212.04356) describes training on 680,000 hours of audio in many languages. It reports that the resulting models come close to human accuracy and robustness (how well accuracy holds up on unfamiliar audio). But benchmarks are not your calls, so test candidate models on a sample of your own recordings.
 
-- **Batch** transcription runs after the call ends. It is cheaper, more accurate and enough for summaries, QA scoring and CRM notes.
+The first design choice is timing:
+
+- **Batch** transcription runs after the call ends. It is cheaper, more accurate and enough for summaries, quality (QA) scoring and CRM notes.
 - **Streaming** transcription runs during the call with a delay of a second or two. You need it only for real-time alerts or live agent assistance.
 
 ## Stage 3: Speaker diarization
 
-Diarization answers "who spoke when". Without it, the model cannot tell whether "that's too expensive" came from the customer (a buying objection) or the rep. With dual-channel audio, the channel tells you the speaker. With mixed audio, a diarization model clusters the voices, and you map each to a role: the speaker who gives the company greeting is usually the rep. Errors are worst when people interrupt each other and on calls with several participants, so check speaker attribution on your test sample, not only the words.
+Diarization answers "who spoke when". Without it, the model cannot tell whether "that's too expensive" came from the customer (a buying objection) or the rep.
+
+With dual-channel audio, the channel tells you the speaker. With mixed audio, a diarization model groups the voices, and you map each voice to a role. The speaker who gives the company greeting is usually the rep.
+
+Errors are worst when people interrupt each other and on calls with several participants. So on your test sample, check who each line is credited to, as well as the words.
 
 ## Stage 4: LLM analysis
 
-A language model reads the diarized transcript and returns structured output against a fixed schema:
+A large language model (LLM) reads the diarized transcript. It returns structured data in a fixed schema (the same fields for every call):
 
 - **Summary**: what the customer wanted, what was agreed, and next steps.
 - **Intent and lead score**: buying signals, budget and timeline mentions.
@@ -65,19 +80,23 @@ A language model reads the diarized transcript and returns structured output aga
 }
 ```
 
-Two rules keep this trustworthy. First, require an **evidence quote and timestamp** for every score and flag, so a manager can jump to that moment in the recording, and discard any score without one; our guide to [reducing LLM hallucinations](/blog/reduce-llm-hallucinations) explains why. Second, write the QA rubric as explicit criteria with examples, the way you would brief a new human reviewer.
+Two rules keep this trustworthy. First, require an **evidence quote and timestamp** for every score and flag. A manager can then jump to that moment in the recording. Discard any score that has no quote. Our guide to [reducing LLM hallucinations](/blog/reduce-llm-hallucinations) explains why.
+
+Second, write the QA rubric (the scoring guide) as clear criteria with examples, the way you would brief a new human reviewer.
 
 ## Stage 5: CRM sync
 
-Results only change behavior if they land where reps and managers already work. Match each call to a contact by phone number or calendar invite, then write the summary, scores and next steps to the contact, deal or ticket. Make the sync idempotent, so a retried job updates the existing record instead of creating a duplicate. Each CRM has its own API limits and data model; [the cost of a custom API integration](/blog/cost-of-custom-api-integration) covers what drives that work.
+Results only change behavior if they show up in the tools reps and managers already use. Match each call to a contact by phone number or calendar invite. Then write the summary, scores and next steps to the contact, deal or ticket.
+
+Make the sync idempotent (safe to run more than once), so a retried job updates the existing record instead of creating a duplicate. Each CRM has its own API limits and data model. Our post on [the cost of a custom API integration](/blog/cost-of-custom-api-integration) covers what drives that work.
 
 ## Stage 6: Real-time alerts
 
-Real-time alerting runs on the streaming transcript: a rolling window is checked against simple rules (a competitor named, "cancel", a pricing question) and, where rules are too blunt, scored by a model. When a call crosses a threshold, the right person is notified in Slack, Teams or the CRM while the call is live.
+Real-time alerting runs on the streaming transcript. The system checks a rolling window (the most recent part of the call) against simple rules, such as a competitor named, "cancel" or a pricing question. Where rules are too blunt, a model scores the window. When a call crosses a threshold, the system notifies the right person in Slack, Teams or the CRM while the call is still live.
 
-Alert fatigue is the main risk. Start with two or three alert types someone has agreed to act on, and remove any that rarely lead to an action.
+Alert fatigue (people ignoring alerts because there are too many) is the main risk. Start with two or three alert types someone has agreed to act on, and remove any that rarely lead to an action.
 
-For an example, our [AI call analysis](/work/ai-call-analysis) build transcribes customer calls, scores lead intent with GPT and NLP, and alerts sales teams to hot opportunities in real time.
+Our [AI call analysis](/work/ai-call-analysis) build is one example. It transcribes customer calls, scores lead intent with GPT and NLP (natural language processing), and alerts sales teams to hot opportunities in real time.
 
 ## What affects call analysis accuracy?
 
@@ -89,15 +108,15 @@ For an example, our [AI call analysis](/work/ai-call-analysis) build transcribes
 | Overlapping speech | Interruptions confuse both transcription and speaker labels | Separate channels; check speaker attribution, not just words |
 | Rubric clarity | Vague QA criteria give inconsistent scores | Written criteria with examples, calibrated against human reviewers |
 
-Domain vocabulary is usually the cheapest fix. Many speech-to-text services let you supply terms to recognize; AWS, for example, documents [custom vocabularies](https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html) for domain-specific terms such as brand names and acronyms.
+Domain vocabulary is usually the cheapest fix. Many speech-to-text services let you supply a list of terms to recognize. AWS, for example, documents [custom vocabularies](https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html) for domain-specific terms such as brand names and acronyms.
 
 ## What about privacy and consent?
 
-This is a high-level overview, not legal advice; check your obligations with a lawyer where you and your callers are.
+This is a high-level overview, not legal advice. Ask a lawyer about the rules where you and your callers are based.
 
-- **Recording consent rules vary by jurisdiction.** US federal law, at [18 U.S.C. § 2511](https://www.law.cornell.edu/uscode/text/18/2511), generally allows recording when one party to the call consents, but some states, California among them, require the consent of every party. Other countries have their own rules, and one call can cross several jurisdictions, so many teams simply notify every caller.
-- **GDPR applies to EU callers.** Recordings and transcripts are personal data under the [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj). You need a lawful basis for recording and for analyzing, must tell callers what you do with their data, keep it no longer than necessary, and honor access and deletion requests.
-- **Vendors are processors.** Your speech-to-text and LLM providers handle call data on your behalf, so you need data processing agreements and clarity on where data is stored and whether it is used for training.
+- **Recording consent rules vary by jurisdiction.** US federal law, at [18 U.S.C. § 2511](https://www.law.cornell.edu/uscode/text/18/2511), generally allows recording when one party to the call consents. But some states, California among them, require the consent of every party. Other countries have their own rules. One call can connect people in places with different laws, so many teams simply notify every caller.
+- **GDPR applies to EU callers.** Recordings and transcripts are personal data under the [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj). You need a lawful basis (a legal reason the GDPR accepts) for recording and for analyzing. You must tell callers what you do with their data and keep it no longer than necessary. You must also act on their requests to see or delete it.
+- **Vendors are processors.** Your speech-to-text and LLM providers handle call data on your behalf, so you need data processing agreements with them. You also need to know where they store the data and whether they use it for training.
 - **Redact what you do not need.** Strip card numbers and other sensitive details from transcripts before analysis, and limit who can play back recordings.
 
 ## Should you build or buy call analysis?
@@ -108,11 +127,13 @@ This is a high-level overview, not legal advice; check your obligations with a l
 | Use your contact-center suite's built-in analytics | You already run calls through a platform that offers it | Little integration work; analysis stays generic |
 | Build on speech-to-text and LLM APIs | Custom scoring, your own product or CRM, data that must stay in your cloud, or high volume | You own the pipeline, evaluation and maintenance |
 
-A hybrid is common: buy the speech-to-text, build the analysis and integration layer, where the logic specific to your business lives. Our comparison of [custom software and off-the-shelf tools](/blog/custom-software-vs-off-the-shelf) covers the general trade-off. A custom pipeline is typically a five-figure build, and running cost is usage-based: transcription per audio minute plus model tokens per call, which [reducing LLM API costs](/blog/reduce-llm-api-costs) helps keep in check. Like other AI prototypes, a first version over a batch of your recorded calls takes about 1–2 weeks and shows quickly whether the scores are useful.
+A hybrid is common: buy the speech-to-text, and build the analysis and integration layer, where your business-specific logic lives. Our comparison of [custom software and off-the-shelf tools](/blog/custom-software-vs-off-the-shelf) covers the general trade-off.
+
+A custom pipeline is typically a five-figure build. Running cost is usage-based: transcription per audio minute, plus model tokens (the units of text LLM providers charge for) per call. Our guide to [reducing LLM API costs](/blog/reduce-llm-api-costs) explains how to keep that in check. As with other AI prototypes, a first version on a batch of your recorded calls takes about 1–2 weeks. It shows quickly whether the scores are useful.
 
 ## What should you measure?
 
-- **Word error rate** on a hand-checked sample of your own calls, with product names checked separately.
+- **Word error rate** (the share of words the transcript gets wrong) on a hand-checked sample of your own calls, with product names checked separately.
 - **Speaker attribution accuracy** on the same sample.
 - **QA score agreement** between the model and your human reviewers on the same calls.
 - **Lead score validity**: whether high-scoring calls convert more often than low-scoring ones.
@@ -120,25 +141,25 @@ A hybrid is common: buy the speech-to-text, build the analysis and integration l
 - **Adoption**: whether reps and managers actually use the summaries and scores.
 - **Cost per analyzed call minute**, tracked monthly as volume grows.
 
-Roll it out to one team first, behind a feature flag, and compare against a team without it; [adding AI to an existing app](/blog/add-ai-to-existing-app) describes that rollout. Our [engagement models](/engagement) explain how we price a build.
+Roll it out to one team first, behind a feature flag (a switch that turns it on for chosen users only). Compare that team's results with a team that does not have it. Our guide to [adding AI to an existing app](/blog/add-ai-to-existing-app) describes that rollout. Our [engagement models](/engagement) explain how we price a build.
 
 ## Frequently asked questions
 
 ### How accurate is AI call transcription?
 
-Modern speech-to-text is accurate on clear audio, but your results depend on audio quality, accents and specialist vocabulary. Measure word error rate on a hand-checked sample of your own calls rather than relying on published benchmarks. Dual-channel recording and a custom vocabulary are the two cheapest improvements.
+Modern speech-to-text is accurate on clear audio, but your results depend on audio quality, accents and specialist vocabulary. Measure word error rate on a hand-checked sample of your own calls instead of relying on published benchmarks. Dual-channel recording and a custom vocabulary are the two cheapest improvements.
 
 ### Is it legal to record and analyze sales calls with AI?
 
-Often yes, with the right notice and consent, but the rules vary by jurisdiction. Some places require one party's consent and others require every party's, and the GDPR adds obligations for EU callers. Notify every caller, record that consent was given, and get legal advice for the regions you operate in.
+Often yes, with the right notice and consent, but the rules vary from place to place. Some places require one party's consent and others require every party's. The GDPR adds obligations for EU callers. Notify every caller, record their consent, and get legal advice for the regions you operate in.
 
 ### Can AI call analysis work in real time?
 
-Yes. Streaming speech-to-text produces a transcript during the call, and rules or a model can check it continuously to raise alerts on buying signals, churn risk or compliance issues. Real-time analysis costs more and is slightly less accurate than batch, so most teams use it only for the alerts that need it.
+Yes. Streaming speech-to-text produces a transcript during the call. Rules or a model can check it continuously and raise alerts on buying signals, churn risk (signs a customer may leave) or compliance issues. Real-time analysis costs more and is slightly less accurate than batch, so most teams use it only for the alerts that need it.
 
 ### Should we build or buy call analysis software?
 
-Buy if your needs match a standard sales or support coaching tool and your CRM is supported. Build when you need custom scoring, integration with your own product, control over where data is stored, or better economics at high volume. Many teams take a middle path: buy the transcription, build the analysis.
+Buy if your needs match a standard sales or support coaching tool and your CRM is supported. Build when you need custom scoring, integration with your own product, control over where data is stored, or lower costs at high volume. Many teams take a middle path: buy the transcription, build the analysis.
 
 ### What does AI call analysis cost to run?
 
