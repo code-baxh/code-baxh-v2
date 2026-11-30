@@ -13,9 +13,7 @@ service: "ai-agent-development"
 
 A production AI agent typically takes **6–10 weeks** to ship. By a production agent we mean one that reads from your systems, decides what to do next, and takes actions you can audit. A prototype that proves this loop works on real data takes about **2 weeks**. An agent that spans several systems, with approval gates, role-based access, and audit requirements, takes **12+ weeks**.
 
-Unlike a chatbot build, an agent's schedule depends less on engineering than on access. Every system the agent touches needs credentials (logins and API keys) and a sign-off. How long those take sets the pace. A single slow API approval can hold up a launch for weeks after the code is done.
-
-{/* BILAL: a real project where an approval or credential delayed an agent launch: what was it, and how long did it hold things up? */}
+Unlike a chatbot build, an agent's schedule depends less on engineering than on access. Every system the agent touches needs credentials (logins and API keys) and a sign-off. How long those take sets the pace. A single slow API approval can hold up a launch for weeks after the code is done. We have seen this ourselves: on one project, we had to wait for Google to verify the product before we could add the email integration.
 
 If you are still deciding whether you need an agent at all, read [AI agents vs chatbots vs RAG](/blog/ai-agents-vs-chatbots-vs-rag) first. Picking the wrong one is the most expensive scheduling mistake in this category. An agent takes roughly twice as long as the [chatbot timeline](/blog/how-long-to-build-ai-chatbot) for the same subject matter.
 
