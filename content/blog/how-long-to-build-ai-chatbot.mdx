@@ -3,7 +3,7 @@ title: "How long does it take to build an AI chatbot?"
 metaTitle: "How Long Does It Take to Build an AI Chatbot? (2026)"
 description: "How long it takes to build an AI chatbot: 1–2 weeks for a prototype, 4–6 for a production RAG assistant, 8–10 if it takes actions, 12+ across many systems."
 date: "2026-08-08"
-updated: "2026-11-24"
+updated: "2026-11-30"
 author: "bilal-khursheed"
 category: "AI"
 tags: ["chatbots", "timeline", "rag", "whatsapp"]
@@ -60,9 +60,9 @@ Weeks one and three decide whether the plan holds.
 
 Week one is where contradictory content turns up. Your pricing page says one thing, an old help article another, and the bot will happily quote either. That's the most common cause of delay, and no engineering fixes it. Someone on your side has to pick the true version.
 
-{/* BILAL: add a real example of conflicting content delaying a launch */}
+On one of our projects, the client's data was so messy that it took more time than expected. One actual case was a price update: that update made the content a bit confusing.
 
-Week three is the step teams skip and later regret. I'd fight to keep it. Without a scored set of real questions you can't tell whether a prompt change made the bot better or just different. Our [AI business consultancy chatbot](/work/ai-business-consultant-chatbot) spans marketing, HR, finance, operations, strategy and IT, six bodies of knowledge with their own correct answers.
+Week three is the step teams skip and later regret. Without a scored set of real questions you can't tell whether a prompt change made the bot better or just different. Our [AI business consultancy chatbot](/work/ai-business-consultant-chatbot) spans marketing, HR, finance, operations, strategy and IT, six bodies of knowledge with their own correct answers.
 
 Week two grows with your documents. Our [contract analysis build](/work/legal-contract-ai) handles contracts of 500–1,000 pages, with an ingestion pipeline that repairs their structure so clauses, tables and cross-references read correctly. At that length, retrieval quality decides answer quality. Our [RAG pipeline guide](/blog/building-a-rag-pipeline) covers weeks two and three in depth.
 
@@ -86,13 +86,13 @@ I worked as a full-stack engineer on an [omnichannel messaging SaaS](/work/omnic
 
 ### Web widget
 
-Start here. You control the release, nobody else reviews it, and you can soft-launch to a slice of visitors. Fastest by a distance, and my pick for almost any first launch.
+Start here. You control the release, nobody else reviews it, and you can soft-launch to a slice of visitors. It is the fastest channel and the one we recommend starting with.
 
 ### Slack
 
 An internal bot needs no Marketplace listing, but workspace owners can switch on [Only allow pre-approved apps](https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace), and then your install waits for their approval. Slack gives no duration, so ask early.
 
-Listing only matters if you sell the bot to other companies. Slack's [review guide](https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide) requires 10 or more active workspace installs, quotes up to 10 business days for preliminary feedback and up to 10 weeks for functional review of a new app, and won't expedite. Ten weeks. Plan around it.
+Listing only matters if you sell the bot to other companies. Slack's [review guide](https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide) requires 10 or more active workspace installs. It quotes up to 10 business days for preliminary feedback and up to 10 weeks for functional review of a new app, and it won't speed a review up. Ten weeks. Plan around it.
 
 ### Microsoft Teams
 
@@ -112,7 +112,7 @@ Before you build anything, have legal read section 4.7 of Meta's [WhatsApp Busin
 
 Meta's developer documentation gives no duration for business verification. Start it in week one.
 
-{/* BILAL: add a real example of a platform approval that held up a launch */}
+On our projects, Facebook login integration took time, and on one project so did the Google and Microsoft approvals for verified accounts. They did not cause late delivery, because I always tell clients early to get those ready instead of waiting on them.
 
 ## Which compliance steps affect the timeline?
 
@@ -120,7 +120,7 @@ Mostly decisions, and they only cost weeks when they start late.
 
 ### EU AI Act: say it is an AI
 
-Article 50 of the AI Act has [applied since 2 August 2026](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act). The European Commission's guidance names chatbots: people must be told clearly, from the start of the first interaction, that they're dealing with an AI system, and the exception for obvious cases is to be read restrictively. Building the disclosure takes hours. Signing off the wording takes longer.
+Article 50 of the AI Act has [applied since 2 August 2026](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act). The European Commission's guidance names chatbots: people must be told clearly, from the start of the first interaction, that they're dealing with an AI system. The exception for cases where this is obvious is to be read narrowly. Building the disclosure takes hours. Signing off the wording takes longer.
 
 ### GDPR: a processor contract and a retention period
 
@@ -153,9 +153,11 @@ If your helpdesk has an API, passing a conversation into its queue is days of wo
 
 Contradictory content, above all (see week one). Cleaning it up adds 1–2 weeks. Waiting on API access comes next, because credentials and enterprise approval loops often take longer than the engineering.
 
-Then permissions. Inconsistent sharing settings turn a retrieval job into a permissions audit. I'd enforce who-sees-what in the data layer, not in a prompt. Postgres row-level security does exactly that, and it was in the stack on a K-12 AI tutoring service I worked on this autumn. That work is merged and live.
+Then permissions. Inconsistent sharing settings turn a retrieval job into a permissions audit. Enforce who-sees-what in the data layer, not in a prompt. Postgres row-level security does exactly that, and it was in the stack on a K-12 AI tutoring service I worked on this autumn. That work is merged and live.
 
-After those: several channels at once (you wait for the slowest review), and nobody who can define "correct", which means no evaluation set and no honest way to call the bot ready. Legal or security sign-off, common in fintech and health, adds weeks that have nothing to do with code.
+Permissions and document volume are why our [AI business consultancy chatbot](/work/ai-business-consultant-chatbot) took about 12 to 16 weeks, well beyond the 4–6-week tier. Keeping answers based on each department, and also keeping those answers private, was one big chunk. Reading PDFs and data and answering based on them is real effort too.
+
+After those come several channels at once (you wait for the slowest review) and nobody who can define "correct". Without that person, there is no evaluation set and no honest way to call the bot ready. Legal or security sign-off, common in fintech and health, adds weeks that have nothing to do with code.
 
 ## How do you compress the timeline?
 
@@ -179,9 +181,11 @@ Each item removes a wait.
 8. **A product owner who answers within a day.** A decision that waits a week costs a week.
 9. **A definition of ready.** The evaluation score that justifies launch.
 
+What I tell every client before a chatbot project starts: instead of jumping straight into development, clear up the documentation first and agree on the final version. Otherwise you go back and forth during development. If the documents are clear for each use case, the development is streamlined.
+
 ## Should you build or buy?
 
-Buy if your helpdesk has a built-in AI agent and your help centre answers most questions. Nothing we build will be faster. Intercom [says](https://www.intercom.com/pricing) Fin can be set up on your current helpdesk in under an hour. At the time of writing (November 2026), Fin costs $0.99 per outcome, counted when a customer confirms a resolution, stops asking for help, or Fin completes a workflow (handoffs included). [Zendesk AI agents](https://www.zendesk.com/pricing/) come with its Suite and Support plans and are billed per automated resolution. Allow a few days for content, handoff rules and testing.
+Buy if your helpdesk has a built-in AI agent and your help centre answers most questions. Nothing we build will be faster. Intercom [says](https://www.intercom.com/pricing) Fin can be set up on your current helpdesk in under an hour. At the time of writing (November 2026), Fin costs $0.99 per outcome. An outcome counts when a customer confirms a resolution, stops asking for help, or Fin completes a workflow (handoffs included). [Zendesk AI agents](https://www.zendesk.com/pricing/) come with its Suite and Support plans and are billed per automated resolution. Allow a few days for content, handoff rules and testing.
 
 Build when answers depend on systems the product can't reach, or the bot must act in your own tools. Same if you need an unsupported channel or language, or usage fees at your volume would exceed running your own.
 
@@ -193,7 +197,7 @@ Real users ask what your evaluation set didn't. Our guide to [hypercare and post
 
 Review unanswered questions daily at first, along with low-confidence and handed-off conversations. Most fixes are content. Fix at source and re-index rather than patching the prompt, and schedule re-indexing (or trigger it on publish) so updates reach the bot without a developer.
 
-{/* BILAL: add a real example of a post-launch question the evaluation set missed */}
+Refunds were a real case on one of our projects. An email came in about a refund, and we had nothing on refunds from the client's end. It was not in our scope either, but we added it.
 
 Add each new question to the evaluation set and re-run it after every change. By day 30, move to weekly reviews and name an owner for the monthly one.
 
