@@ -44,6 +44,8 @@ next-env.d.ts
 # claude code (local agent config — settings.local.json is per-machine); shared writing skills are versioned
 .claude/*
 !.claude/skills/
+# python bytecode from the readability checker
+__pycache__/
 
 # seo audit artifacts (generated reports/screenshots, not source)
 codebaxh.com-audit/
