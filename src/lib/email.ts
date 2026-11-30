@@ -43,7 +43,7 @@ function shell(title: string, body: string) {
   return `<!doctype html><html><head><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"></head><body style="margin:0;background:#06080d;font-family:Arial,Helvetica,sans-serif;color:#eef0f5">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#0c1018;border:1px solid #232a38;border-radius:16px">
-<tr><td style="padding:18px;border-bottom:1px solid #232a38"><a href="${esc(site.url)}" style="text-decoration:none"><img src="${esc(abs("/logo/codebaxh-logo-email.png"))}" width="189" height="62" alt="CodeBaxh" style="display:block;border:0;outline:none;width:189px;height:62px;color:#ffffff;font-size:20px;font-weight:700"></a></td></tr>
+<tr><td align="center" style="padding:18px;border-bottom:1px solid #232a38;text-align:center"><a href="${esc(site.url)}" style="display:inline-block;text-decoration:none"><img src="${esc(abs("/logo/codebaxh-logo-email.png"))}" width="189" height="62" alt="CodeBaxh" style="display:block;margin:0 auto;border:0;outline:none;width:189px;height:62px;color:#ffffff;font-size:20px;font-weight:700"></a></td></tr>
 <tr><td style="padding:32px"><h1 style="margin:0 0 16px;font-size:22px;color:#ffffff">${title}</h1>${body}</td></tr>
 <tr><td style="padding:20px 32px;border-top:1px solid #232a38;font-size:12px;color:#a0a9ba">${esc(site.legal.entityName)} · ${esc(registeredAddress)} · ${esc(site.url)}</td></tr>
 </table></td></tr></table></body></html>`;
