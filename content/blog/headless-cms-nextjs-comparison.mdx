@@ -1,9 +1,9 @@
 ---
 title: "Best headless CMS for Next.js: Sanity vs Payload vs Strapi vs Contentful"
 metaTitle: "Best Headless CMS for Next.js (2026): 4 Options Compared"
-description: "Sanity, Contentful, Strapi and Payload compared for Next.js: hosting model, editing experience, pricing model and which headless CMS fits your team."
+description: "Sanity, Contentful, Strapi and Payload compared for Next.js: hosting, editing, pricing and which headless CMS fits your team, plus six other options."
 date: "2026-04-16"
-updated: "2026-11-30"
+updated: "2026-12-10"
 author: "bilal-khursheed"
 category: "Web"
 tags: ["headless cms", "nextjs", "strapi", "sanity", "contentful"]
@@ -67,6 +67,24 @@ The four vendors price in four different ways, so each bill grows differently. T
 
 One thing lowers every bill. With static generation and on-demand revalidation, your Next.js site calls the CMS when it builds pages or when content changes, not on every page view. So a site with heavy traffic but not much publishing can stay within small API quotas. Our guide to [SSR, SSG and ISR](/blog/ssr-vs-ssg-vs-isr-nextjs) shows the webhook pattern, where the CMS calls your site whenever an editor publishes.
 
+## Strapi vs Sanity vs Contentful
+
+Strapi is the self-hosted option of the three. Sanity and Contentful are hosted, so most comparisons come down to who runs the CMS and where the content lives.
+
+### Strapi vs Sanity
+
+Choose Strapi when content must live in your own database or region. Choose Sanity when you don't want to run the CMS and want an editor you can shape around your content.
+
+If self-hosting is a requirement, Sanity doesn't meet it. You can host Sanity Studio yourself, but the content always lives in Sanity's cloud.
+
+Strapi runs as a Node.js service on your own servers or on Strapi Cloud, and you build content types in its admin panel. Sanity hosts the content backend, and developers define schemas in code. On price, Strapi's self-hosted Growth plan is $45 a month including three users, plus your hosting. Sanity's Growth plan is $15 per seat a month, plus usage above the included quotas.
+
+### Strapi vs Contentful
+
+Both serve REST and GraphQL APIs, so the difference is who runs the CMS and how governance is priced. Contentful is fully hosted, and custom roles and permissions come with Premium and above. Strapi is open source that you host yourself or run on Strapi Cloud, and its review workflows, audit logs and SSO are Enterprise features.
+
+Choose Contentful when many teams, locales and approval rules need a managed platform. Choose Strapi when content has to stay in your own database.
+
 ## Which headless CMS should you choose?
 
 Answer these questions in order and stop at the first yes:
@@ -78,6 +96,19 @@ Answer these questions in order and stop at the first yes:
 5. **A content-heavy marketing site, non-technical editors and no wish to run the CMS yourself?** Sanity.
 
 If the CMS is one part of a larger decision about buying or building, our comparison of [custom software vs off-the-shelf](/blog/custom-software-vs-off-the-shelf) covers the general trade-off.
+
+## Other headless CMS options for Next.js
+
+Sanity, Contentful, Strapi and Payload aren't the only choices. The six below also work with Next.js. We haven't compared them in the same depth, so check each vendor's current pricing and Next.js guide before you shortlist one.
+
+| CMS | Hosting | What sets it apart |
+| --- | --- | --- |
+| [Storyblok](https://www.storyblok.com) | Hosted | A visual editor: editors build pages from components and see changes in a live preview of the site |
+| [Prismic](https://prismic.io) | Hosted | Developers build reusable page sections called slices, and editors assemble pages from them |
+| [Hygraph](https://hygraph.com) | Hosted | GraphQL-native, and it can combine content from other APIs into one GraphQL API |
+| [Directus](https://directus.io) | Self-hosted, or Directus Cloud | An admin app and REST and GraphQL APIs on top of a SQL database, including one you already have |
+| [TinaCMS](https://tina.io) | Open source, with an optional hosted service | A visual editor for the Markdown and MDX files in your Git repository, so content stays in the repo |
+| Headless WordPress | Self-hosted or managed WordPress hosting | Editors keep the familiar WordPress admin, and Next.js fetches content through the REST API or the [WPGraphQL](https://www.wpgraphql.com) plugin |
 
 ## How to connect a headless CMS to Next.js
 

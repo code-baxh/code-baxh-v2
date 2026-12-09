@@ -3,7 +3,7 @@ title: "How long does it take to build an AI agent?"
 metaTitle: "How Long Does AI Agent Development Take? (2026 Timeline)"
 description: "Realistic AI agent timelines: 2 weeks for a prototype, 6–10 weeks for a production agent with approval gates, 12+ weeks for multi-system automation."
 date: "2026-08-27"
-updated: "2026-11-30"
+updated: "2026-12-10"
 author: "bilal-khursheed"
 category: "AI"
 tags: ["ai agents", "timeline", "automation"]
@@ -15,7 +15,7 @@ A production AI agent typically takes **6–10 weeks** to ship. By a production 
 
 Unlike a chatbot build, an agent's schedule depends less on engineering than on access. Every system the agent touches needs credentials (logins and API keys) and a sign-off. How long those take sets the pace. A single slow API approval can hold up a launch for weeks after the code is done. We have seen this ourselves: on one project, we had to wait about 30 days for Google to verify the product before we could add the email integration.
 
-If you are still deciding whether you need an agent at all, read [AI agents vs chatbots vs RAG](/blog/ai-agents-vs-chatbots-vs-rag) first. Picking the wrong one is the most expensive scheduling mistake in this category. An agent takes roughly twice as long as the [chatbot timeline](/blog/how-long-to-build-ai-chatbot) for the same subject matter.
+If you are still deciding whether you need an agent at all, read [AI agents vs chatbots vs RAG](/blog/ai-agents-vs-chatbots-vs-rag) first. Picking the wrong one is the most expensive scheduling mistake in this category. An agent takes roughly twice as long as the [chatbot timeline](/blog/how-long-to-build-ai-chatbot) for the same subject matter. If you are budgeting too, see [what an AI agent costs](/blog/cost-to-build-ai-agent).
 
 ## What are the realistic AI agent timeline tiers?
 
@@ -56,6 +56,17 @@ The fourth way to save time is to launch with less autonomy. An agent that propo
 >
 > We built a production multi-agent pipeline that analyses 500–1,000-page legal contracts ([case study](/work/legal-contract-ai)). Separate agents handle document processing, retrieval (finding the relevant passages), query understanding, and response. In agent builds, the model is rarely what slows delivery down. Data access and approval loops are.
 
+## What should you prepare before kickoff?
+
+Most of the first two weeks go on decisions you can make before the build starts. Each item below removes a wait.
+
+1. **One workflow, written down.** The steps as people do them today, the inputs they start from and the systems they use.
+2. **An action list.** Which actions the agent may take on its own, which need a person's approval, and which it must refuse.
+3. **Access requests, already filed.** Credentials for every system the agent reads from or writes to, and the name of the person who approves each one.
+4. **Real tasks with known correct outcomes.** Include badly formed inputs and edge cases. They become the first version of the evaluation set.
+5. **Someone who can say what "correct" means.** Without that person there is no evaluation set, and no honest way to call the agent ready.
+6. **A compliance contact,** if the agent will change records in fintech, health or anything that touches customer money.
+
 ## When should you not build an AI agent?
 
 If the task is a single lookup, you want retrieval or a chatbot, and you will have it in a third of the time. If the process is rigid, with no exceptions, a plain script is cheaper, faster, and easier to debug than any agent. If the work happens only a few times a month, the engineering will not pay for itself. Agents earn their cost on repetition.
@@ -67,6 +78,14 @@ An honest agency will tell you in the first call which of these cases you are in
 ### How fast can we see an AI agent working on our data?
 
 About two weeks for a prototype. It runs the agent loop on your real inputs with one or two read-only tools. That is enough to answer the question that matters: does it make sensible decisions on your actual data? You get that answer before you spend effort on integration approvals and guardrails.
+
+### How long does it take to get an AI agent from pilot to production?
+
+About 4–8 weeks after a working pilot, so 6–10 weeks in total for one workflow. That time goes on evaluation, guardrails, write access behind human approval and a supervised rollout: weeks 4–8 of the plan above. Integration approvals decide where in that range you land, so file them while the pilot is being built.
+
+### Can you build an AI agent in a day?
+
+A demo, yes. Agent frameworks can get a loop calling one tool running quickly. A demo has no evaluation set, approval gates, audit log or cost caps. Those separate a demo from an agent you can trust with real work, and they fill most of the 6–10 weeks.
 
 ### Why does an AI agent take longer to build than a chatbot?
 
