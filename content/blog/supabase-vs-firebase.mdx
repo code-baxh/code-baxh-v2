@@ -2,7 +2,7 @@
 title: "Supabase vs Firebase: which backend should your app use?"
 description: "What Supabase is, when to use it, and how it compares to Firebase: Postgres vs Firestore, auth, realtime, self-hosting, and lock-in for your next app."
 date: "2026-07-17"
-updated: "2026-11-30"
+updated: "2026-12-10"
 author: "bilal-khursheed"
 category: "Web"
 tags: ["supabase", "firebase", "backend", "databases"]
@@ -51,6 +51,18 @@ The short version: **choose Supabase when you want a backend built on Postgres t
 - You're building a mobile-first app and want Google's mature SDKs, analytics, crash reporting, and push notifications in one ecosystem.
 - Your data is naturally document-shaped and you don't need relational joins.
 - You want the longest-established realtime backend-as-a-service and don't mind the proprietary model.
+
+## Is Supabase an alternative to JWT, GraphQL or websockets?
+
+No. Supabase is built from these pieces, so it uses them rather than replacing them. The same goes for PostgreSQL and for backend frameworks.
+
+| Compared with | What it is, and how Supabase relates to it |
+| --- | --- |
+| JWT | A JWT (JSON Web Token) is a signed token that proves who a user is. Supabase Auth issues one when a user signs in, and your row-level security policies can read it, as in the policy below. |
+| GraphQL | A query language for APIs. Supabase can serve a GraphQL API through the pg_graphql Postgres extension, next to its auto-generated REST API. |
+| Websockets | A connection that stays open so the server can push updates. Supabase Realtime uses websockets to send database changes to your app as they happen. |
+| PostgreSQL | The database inside every Supabase project. Supabase adds auth, storage, realtime and APIs around it. |
+| Go, Flask or .NET | Frameworks for writing your own API server. Supabase gives you a ready-made backend, and you can still run your own server next to it, using the same Postgres database. |
 
 > **Row-Level Security is Supabase's strongest feature for multi-tenant apps**
 >
