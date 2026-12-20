@@ -12,6 +12,17 @@ export const upworkProfile = {
 } as const;
 
 /**
+ * Public Clutch rating shown in the footer. Re-check `rating` and `reviews` on the profile
+ * whenever a new review is published, and update `checked` when you do.
+ */
+export const clutchProfile = {
+  url: "https://clutch.co/profile/codebaxh",
+  rating: "5.0",
+  reviews: 1,
+  checked: "2026-12-20",
+} as const;
+
+/**
  * Client reviews from Bilal Khursheed's public Upwork profile, quoted word for word.
  * Only 5-star reviews with a written comment. Do not add Review or AggregateRating
  * schema for these: Google treats reviews a business shows about itself as
