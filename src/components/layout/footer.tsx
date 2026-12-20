@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { ArrowUpRight, Star } from "lucide-react";
 import { CookieSettingsButton } from "@/components/cookie-settings-button";
 import { gaId } from "@/config/analytics";
 import { mainNav, registeredAddress, site } from "@/config/site";
 import { services } from "@/content/services";
 import { markets } from "@/content/markets";
+import { clutchProfile } from "@/content/testimonials";
 import { Logo } from "./logo";
 
 function LinkedInIcon() {
@@ -51,25 +53,32 @@ export function Footer() {
           <p className="mt-5 max-w-xs text-sm text-muted">
             A founder-led {site.descriptor}. Serving Europe, the US, Canada, the UAE and clients worldwide, with engineering in Islamabad.
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <a
-              href={site.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="CodeBaxh on LinkedIn"
-              className="inline-flex size-11 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-accent-text hover:text-accent-text"
-            >
-              <LinkedInIcon />
-            </a>
-            <a
-              href={site.social.clutch}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 items-center rounded-full border border-line px-4 text-sm text-muted transition-colors hover:border-accent-text hover:text-accent-text"
-            >
-              Client reviews on Clutch
-            </a>
-          </div>
+          <a
+            href={clutchProfile.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-5 flex min-h-11 w-fit items-center gap-2.5 text-sm"
+          >
+            <span className="flex gap-0.5 text-accent" aria-hidden>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Star key={i} className="size-4 fill-current" strokeWidth={0} />
+              ))}
+            </span>
+            <span className="text-muted transition-colors group-hover:text-fg">
+              Rated <span className="font-semibold text-fg">{clutchProfile.rating}</span> on Clutch
+            </span>
+            <ArrowUpRight aria-hidden className="size-4 text-muted transition-colors group-hover:text-accent-text" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+          <a
+            href={site.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="CodeBaxh on LinkedIn"
+            className="mt-3 inline-flex size-11 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-accent-text hover:text-accent-text"
+          >
+            <LinkedInIcon />
+          </a>
         </div>
         <nav aria-label="Footer: explore">
           <h2 className="eyebrow">Explore</h2>
