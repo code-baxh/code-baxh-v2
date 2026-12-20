@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { CookieSettingsButton } from "@/components/cookie-settings-button";
 import { gaId } from "@/config/analytics";
 import { mainNav, registeredAddress, site } from "@/config/site";
@@ -64,10 +64,9 @@ export function Footer() {
                 <Star key={i} className="size-4 fill-current" strokeWidth={0} />
               ))}
             </span>
-            <span className="text-muted transition-colors group-hover:text-fg">
+            <span className="text-muted underline-offset-4 transition-colors group-hover:text-fg group-hover:underline">
               Rated <span className="font-semibold text-fg">{clutchProfile.rating}</span> on Clutch
             </span>
-            <ArrowUpRight aria-hidden className="size-4 text-muted transition-colors group-hover:text-accent-text" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
           <a
