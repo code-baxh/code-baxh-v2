@@ -44,7 +44,7 @@ export const site = {
     linkedin: "https://www.linkedin.com/company/code-baxh/",
     upwork: "https://www.upwork.com/agencies/1746999947359457280/",
     github: "https://github.com/code-baxh",
-    // Published November 2026. Not linked in the footer until it has reviews (an empty profile shows 0.0).
+    // Published November 2026. Linked in the footer since its first review (December 2026).
     clutch: "https://clutch.co/profile/codebaxh",
   },
   /**

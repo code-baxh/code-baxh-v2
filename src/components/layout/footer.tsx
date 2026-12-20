@@ -51,15 +51,25 @@ export function Footer() {
           <p className="mt-5 max-w-xs text-sm text-muted">
             A founder-led {site.descriptor}. Serving Europe, the US, Canada, the UAE and clients worldwide, with engineering in Islamabad.
           </p>
-          <a
-            href={site.social.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="CodeBaxh on LinkedIn"
-            className="mt-5 inline-flex size-11 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-accent-text hover:text-accent-text"
-          >
-            <LinkedInIcon />
-          </a>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <a
+              href={site.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="CodeBaxh on LinkedIn"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-accent-text hover:text-accent-text"
+            >
+              <LinkedInIcon />
+            </a>
+            <a
+              href={site.social.clutch}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center rounded-full border border-line px-4 text-sm text-muted transition-colors hover:border-accent-text hover:text-accent-text"
+            >
+              Client reviews on Clutch
+            </a>
+          </div>
         </div>
         <nav aria-label="Footer: explore">
           <h2 className="eyebrow">Explore</h2>
