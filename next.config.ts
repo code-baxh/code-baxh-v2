@@ -35,8 +35,11 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   async rewrites() {
-    // Privacy policy for the Boxley mobile game: a standalone page linked from the app stores and AdMob.
-    return [{ source: "/boxley/privacy", destination: "/boxley/privacy.html" }];
+    // Privacy policies for the Boxley and Rushdeck mobile games: standalone pages linked from the app stores and AdMob.
+    return [
+      { source: "/boxley/privacy", destination: "/boxley/privacy.html" },
+      { source: "/rushdeck/privacy", destination: "/rushdeck/privacy.html" },
+    ];
   },
   async redirects() {
     return [
