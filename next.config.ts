@@ -35,10 +35,12 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   async rewrites() {
-    // Privacy policies for the Boxley and Rushdeck mobile games: standalone pages linked from the app stores and AdMob.
+    // Privacy policies (and Faintline's terms) for the mobile apps: standalone pages linked from the apps, the app stores and AdMob.
     return [
       { source: "/boxley/privacy", destination: "/boxley/privacy.html" },
       { source: "/rushdeck/privacy", destination: "/rushdeck/privacy.html" },
+      { source: "/faintline/privacy", destination: "/faintline/privacy.html" },
+      { source: "/faintline/terms", destination: "/faintline/terms.html" },
     ];
   },
   async redirects() {
