@@ -44,7 +44,7 @@ Based on [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikip
 
 > "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
 
-## 24 Patterns Detected (with Before/After Examples)
+## 28 Patterns Detected (with Before/After Examples)
 
 ### Content Patterns
 
@@ -63,7 +63,7 @@ Based on [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikip
 |---|---------|--------|-------|
 | 7 | **AI vocabulary** | "Additionally... testament... landscape... showcasing" | "also... remain common" |
 | 8 | **Copula avoidance** | "serves as... features... boasts" | "is... has" |
-| 9 | **Negative parallelisms** | "It's not just X, it's Y" | State the point directly |
+| 9 | **Negative parallelisms** | "It's not just X, it's Y", "Y rather than X" | State the point directly |
 | 10 | **Rule of three** | "innovation, inspiration, and insights" | Use natural number of items |
 | 11 | **Synonym cycling** | "protagonist... main character... central figure... hero" | "protagonist" (repeat when clearest) |
 | 12 | **False ranges** | "from the Big Bang to dark matter" | List topics directly |
@@ -84,7 +84,7 @@ Based on [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikip
 | # | Pattern | Before | After |
 |---|---------|--------|-------|
 | 19 | **Chatbot artifacts** | "I hope this helps! Let me know if..." | Remove entirely |
-| 20 | **Cutoff disclaimers** | "While details are limited in available sources..." | Find sources or remove |
+| 20 | **Cutoff and source disclaimers** | "While details are limited in available sources..." | Find sources or remove |
 | 21 | **Sycophantic tone** | "Great question! You're absolutely right!" | Respond directly |
 
 ### Filler and Hedging
@@ -94,6 +94,15 @@ Based on [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikip
 | 22 | **Filler phrases** | "In order to", "Due to the fact that" | "To", "Because" |
 | 23 | **Excessive hedging** | "could potentially possibly" | "may" |
 | 24 | **Generic conclusions** | "The future looks bright" | Specific plans or facts |
+
+### Newer and Leftover Signs
+
+| # | Pattern | Before | After |
+|---|---------|--------|-------|
+| 25 | **Vague association** | "associated with the company as its CTO" | "is the company's CTO" |
+| 26 | **Section summaries** | "Overall, ...", "In conclusion, ..." | Cut the repeat |
+| 27 | **Placeholders and editor notes** | "[Company]", "Verify before publishing" | Fill or remove |
+| 28 | **Unchecked links and markup** | "?utm_source=chatgpt.com" | Open the link, remove the code |
 
 ## Full Example
 
@@ -110,6 +119,7 @@ Based on [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikip
 
 ## Version History
 
+- **2.2.0** - CodeBaxh update, not in the original repo: checked against the Wikipedia page on 30 December 2026, added patterns 25 to 28 and a limits section, extended the word lists
 - **2.1.1** - Fixed pattern #18 example (curly quotes vs straight quotes)
 - **2.1.0** - Added before/after examples for all 24 patterns
 - **2.0.0** - Complete rewrite based on raw Wikipedia article content

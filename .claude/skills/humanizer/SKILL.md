@@ -6,7 +6,8 @@ description: |
   comprehensive "Signs of AI writing" guide. Detects and fixes patterns including:
   inflated symbolism, promotional language, superficial -ing analyses, vague
   attributions, em dash overuse, rule of three, AI vocabulary words, negative
-  parallelisms, and excessive conjunctive phrases.
+  parallelisms, vague associations, source disclaimers, section summaries and
+  chatbot leftovers.
 
   Credits: Original skill by @blader - https://github.com/blader/humanizer
 allowed-tools:
@@ -17,7 +18,7 @@ allowed-tools:
   - Glob
   - AskUserQuestion
 metadata:
-  version: 2.1.1
+  version: 2.2.0
 ---
 
 # Humanizer: Remove AI Writing Patterns
@@ -74,7 +75,7 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 1. Undue Emphasis on Significance, Legacy, and Broader Trends
 
-**Words to watch:** stands/serves as, is a testament/reminder, a vital/significant/crucial/pivotal/key role/moment, underscores/highlights its importance/significance, reflects broader, symbolizing its ongoing/enduring/lasting, contributing to the, setting the stage for, marking/shaping the, represents/marks a shift, key turning point, evolving landscape, focal point, indelible mark, deeply rooted
+**Words to watch:** stands/serves as, is a testament/reminder, a vital/significant/crucial/pivotal/key role/moment, underscores/highlights its importance/significance, reflects broader, symbolizing its ongoing/enduring/lasting, contributing to the, setting the stage for, marking/shaping the, represents/marks a shift, key turning point, evolving landscape, focal point, indelible mark, deeply rooted, forms part of the wider, has shaped conversations/discussions/debate about
 
 **Problem:** LLM writing puffs up importance by adding statements about how arbitrary aspects represent or contribute to a broader topic.
 
@@ -88,9 +89,9 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 2. Undue Emphasis on Notability and Media Coverage
 
-**Words to watch:** independent coverage, local/regional/national media outlets, written by a leading expert, active social media presence
+**Words to watch:** independent coverage, local/regional/national media outlets, music/business/tech outlets, trade publications, cited/featured/profiled in, written by a leading expert, active social media presence, strong digital presence, is listed in, was identified by [source] as, their professional profile lists
 
-**Problem:** LLMs hit readers over the head with claims of notability, often listing sources without context.
+**Problem:** LLMs hit readers over the head with claims of notability, often listing sources without context. Text from 2026 also stresses that a database, filing or official website "identifies" or "lists" something nobody disputes. State the fact and link the source.
 
 **Before:**
 > Her views have been cited in The New York Times, BBC, Financial Times, and The Hindu. She maintains an active social media presence with over 500,000 followers.
@@ -102,7 +103,7 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 3. Superficial Analyses with -ing Endings
 
-**Words to watch:** highlighting/underscoring/emphasizing..., ensuring..., reflecting/symbolizing..., contributing to..., cultivating/fostering..., encompassing..., showcasing...
+**Words to watch:** highlighting/underscoring/emphasizing..., ensuring..., reflecting/symbolizing..., contributing to..., cultivating/fostering..., encompassing..., showcasing..., enhancing..., valuable insights, align/resonate with
 
 **Problem:** AI chatbots tack present participle ("-ing") phrases onto sentences to add fake depth.
 
@@ -130,9 +131,9 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 5. Vague Attributions and Weasel Words
 
-**Words to watch:** Industry reports, Observers have cited, Experts argue, Some critics argue, several sources/publications (when few cited)
+**Words to watch:** Industry reports, Observers have cited, Experts argue, Some critics argue, several sources/publications (when few cited), such as (before a list that is already complete)
 
-**Problem:** AI chatbots attribute opinions to vague authorities without specific sources.
+**Problem:** AI chatbots attribute opinions to vague authorities without specific sources. They also present the view of one or two sources as widely held.
 
 **Before:**
 > Due to its unique characteristics, the Haolai River is of interest to researchers and conservationists. Experts believe it plays a crucial role in the regional ecosystem.
@@ -144,9 +145,9 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 6. Outline-like "Challenges and Future Prospects" Sections
 
-**Words to watch:** Despite its... faces several challenges..., Despite these challenges, Challenges and Legacy, Future Outlook
+**Words to watch:** Despite its... faces several challenges..., Despite these challenges, Challenges and Legacy, Future Outlook, Awards and recognition
 
-**Problem:** Many LLM-generated articles include formulaic "Challenges" sections.
+**Problem:** Many LLM-generated articles include formulaic "Challenges" sections. Section titles in the form "X and Y" are also common, above all "Awards and recognition". The sign is the fixed formula, so a section about a real, specific problem is fine.
 
 **Before:**
 > Despite its industrial prosperity, Korattur faces challenges typical of urban areas, including traffic congestion and water scarcity. Despite these challenges, with its strategic location and ongoing initiatives, Korattur continues to thrive as an integral part of Chennai's growth.
@@ -160,9 +161,11 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 7. Overused "AI Vocabulary" Words
 
-**High-frequency AI words:** Additionally, align with, crucial, delve, emphasizing, enduring, enhance, fostering, garner, highlight (verb), interplay, intricate/intricacies, key (adjective), landscape (abstract noun), pivotal, showcase, tapestry (abstract noun), testament, underscore (verb), valuable, vibrant
+**High-frequency AI words:** Additionally, align with, boasts (meaning "has"), bolstered, crucial, deep dive, delve, emphasizing, enduring, enhance, fostering, garner, highlight (verb), interplay, intricate/intricacies, key (adjective), landscape (abstract noun), meticulous/meticulously, pivotal, robust, showcase, tapestry (abstract noun), testament, underscore (verb), valuable, vibrant
 
-**Problem:** These words appear far more frequently in post-2023 text. They often co-occur.
+**Problem:** These words appear far more frequently in post-2023 text. They often co-occur. One or two can be coincidence; many together is one of the strongest signs. Literal uses are fine ("API key", "landscape mode").
+
+**The list shifts with each model.** "Delve" fell off sharply in 2025. From mid-2025 to mid-2026 the most common were emphasizing, enhance, highlighting and showcasing.
 
 **Before:**
 > Additionally, a distinctive feature of Somali cuisine is the incorporation of camel meat. An enduring testament to Italian colonial influence is the widespread adoption of pasta in the local culinary landscape, showcasing how these dishes have integrated into the traditional diet.
@@ -174,7 +177,7 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 8. Avoidance of "is"/"are" (Copula Avoidance)
 
-**Words to watch:** serves as/stands as/marks/represents [a], boasts/features/offers [a]
+**Words to watch:** serves as/stands as/marks/functions as/operates as/represents [a], boasts/features/maintains/offers [a], refers to
 
 **Problem:** LLMs substitute elaborate constructions for simple copulas.
 
@@ -188,13 +191,24 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 9. Negative Parallelisms
 
-**Problem:** Constructions like "Not only...but..." or "It's not just about..., it's..." are overused.
+**Problem:** The writer corrects a misconception the reader never had. Three forms are overused:
+- "Not only X but Y", "It's not just X, it's Y"
+- "It's not X, it's Y", "no X, no Y, just Z"
+- "Y rather than X", which is particularly common in recent models
+
+Keep the contrast only when readers really do hold the wrong view, or when the comparison is the point.
 
 **Before:**
 > It's not just about the beat riding under the vocals; it's part of the aggression and atmosphere. It's not merely a song, it's a statement.
 
 **After:**
 > The heavy beat adds to the aggressive tone.
+
+**Before:**
+> The tool focuses on speed rather than features, giving teams a workflow rather than a checklist.
+
+**After:**
+> The tool is fast and has few features.
 
 ---
 
@@ -238,7 +252,7 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 13. Em Dash Overuse
 
-**Problem:** LLMs use em dashes (—) more than humans, mimicking "punchy" sales writing.
+**Problem:** LLMs use em dashes (—) more than humans, mimicking "punchy" sales writing. Models from about September 2026 avoid em dashes and overuse commas and full stops in their place, so a run of short, chopped sentences is now a sign too. Rewrite the sentence; don't only swap the punctuation.
 
 **Before:**
 > The term is primarily promoted by Dutch institutions—not by the people themselves. You don't say "Netherlands, Europe" as an address—yet this mislabeling continues—even in official documents.
@@ -276,7 +290,7 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 16. Title Case in Headings
 
-**Problem:** AI chatbots capitalize all main words in headings.
+**Problem:** AI chatbots capitalize all main words in headings. They also use wrong heading levels, such as several level-1 headings on one page.
 
 **Before:**
 > ## Strategic Negotiations And Global Partnerships
@@ -302,7 +316,7 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 18. Curly Quotation Marks
 
-**Problem:** ChatGPT uses curly quotes (“...”) instead of straight quotes ("...").
+**Problem:** ChatGPT uses curly quotes (“...”) instead of straight quotes ("..."). The same goes for apostrophes.
 
 **Before:**
 > He said “the project is on track” but others disagreed.
@@ -316,7 +330,7 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### 19. Collaborative Communication Artifacts
 
-**Words to watch:** I hope this helps, Of course!, Certainly!, You're absolutely right!, Would you like..., let me know, here is a...
+**Words to watch:** I hope this helps, Of course!, Certainly!, You're absolutely right!, Would you like..., is there anything else, let me know, more detailed breakdown, here is a...
 
 **Problem:** Text meant as chatbot correspondence gets pasted as content.
 
@@ -328,11 +342,11 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ---
 
-### 20. Knowledge-Cutoff Disclaimers
+### 20. Knowledge-Cutoff and Source Disclaimers
 
-**Words to watch:** as of [date], Up to my last training update, While specific details are limited/scarce..., based on available information...
+**Words to watch:** as of [date], Up to my last training update, While specific details are limited/scarce..., based on available information..., not publicly available/documented/disclosed, in the provided/available sources, maintains a low profile, does not [by itself] establish that, should be treated/presented as X rather than Y, should not be confused with, it's important to note/remember
 
-**Problem:** AI disclaimers about incomplete information get left in text.
+**Problem:** AI disclaimers about incomplete information get left in text. Since mid-2026 the usual form is a warning about how a source should be used or what it does not prove. If a limit matters to the reader, state it once in plain words. Otherwise cut it.
 
 **Before:**
 > While specific details about the company's founding are not extensively documented in readily available sources, it appears to have been established sometime in the 1990s.
@@ -392,6 +406,66 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ---
 
+## NEWER AND LEFTOVER SIGNS
+
+The "after" versions below use only facts already in the "before" text. If a fact is missing, look it up or ask for it. Never make one up.
+
+### 25. Vague Connection or Association
+
+**Words to watch:** associated with, in association with, connected with/to, in connection with/to
+
+**Problem:** The text says two things are "connected" and leaves out how. Name the relationship. As of December 2026 Wikipedia lists this among the most common signs in new AI text.
+
+**Before:**
+> Maria Lind, who has been associated with the company as its CTO since 2021, was connected to the development of its billing system.
+
+**After:**
+> Maria Lind has been the company's CTO since 2021 and worked on its billing system.
+
+---
+
+### 26. Section Summaries
+
+**Words to watch:** In summary, In conclusion, Overall
+
+**Problem:** A "Conclusion" section, or the last sentence of a paragraph, repeats what was just said. Older models did this most. Cut it.
+
+**Before:**
+> The migration took six weeks because the old data had duplicates. Overall, duplicate data made the migration take longer.
+
+**After:**
+> The migration took six weeks because the old data had duplicates.
+
+---
+
+### 27. Placeholders and Notes to the Editor
+
+**Words to watch:** [Name], [Company], 2025-XX-XX, INSERT_SOURCE_URL, PASTE_..._HERE, "Verify before publishing", "Add source once available"
+
+**Problem:** Unfilled template text and the chatbot's instructions to the editor stay in the page or in its comments. Fill them, or remove them before publishing. Placeholders left on purpose for a person to answer are fine in a draft.
+
+---
+
+### 28. Unchecked Links, Citations and Markup
+
+**Signs:** links that return 404, links to a site's home page where the article should be, DOIs or ISBNs that are invalid or point to something else, `utm_source=openai`, `utm_source=chatgpt.com`, `utm_source=copilot.com` or `referrer=grok.com` in URLs, `contentReference[oaicite:1]`, Markdown symbols showing as plain text
+
+**Problem:** Chatbots invent sources and leave their own tracking and citation codes behind. Open every link, check that the page supports the claim, and remove the codes.
+
+---
+
+## LIMITS OF THIS LIST
+
+Wikipedia's page describes signs. It does not prove who wrote a text.
+
+- People use these patterns too. Look for many signs together before you judge a text.
+- Perfect grammar, formal or "bland" prose, and a transition word on its own are not reliable signs.
+- Plain "there is a" and "it has a", definite statements that are true ("was the first"), and qualifiers such as "very" or "perhaps" are more common in human writing. Leave them in.
+- Fixing the surface does not fix invented facts or weak sources. Check those first.
+- AI detectors make mistakes, and this skill does not promise a detector score.
+
+---
+
 ## Process
 
 1. Read the input text carefully
@@ -435,6 +509,6 @@ Provide:
 
 ## Reference
 
-This skill is based on [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup. The patterns documented there come from observations of thousands of instances of AI-generated text on Wikipedia.
+This skill is based on [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup. The patterns documented there come from observations of thousands of instances of AI-generated text on Wikipedia. Version 2.2.0 was checked against the page on 30 December 2026. Signs that only apply to editing Wikipedia, such as edit summaries and draft templates, are left out.
 
 Key insight from Wikipedia: "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."

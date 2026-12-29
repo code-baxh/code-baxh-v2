@@ -34,6 +34,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  async rewrites() {
+    // Privacy policies (and Faintline's terms) for the mobile apps: standalone pages linked from the apps, the app stores and AdMob.
+    return [
+      { source: "/boxley/privacy", destination: "/boxley/privacy.html" },
+      { source: "/rushdeck/privacy", destination: "/rushdeck/privacy.html" },
+      { source: "/faintline/privacy", destination: "/faintline/privacy.html" },
+      { source: "/faintline/terms", destination: "/faintline/terms.html" },
+    ];
+  },
   async redirects() {
     return [
       // Legacy URL from the domain's previous (pre-2026) site, still crawled per GSC.
