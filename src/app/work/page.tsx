@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/layout/page-hero";
 import { CtaBand } from "@/components/sections/cta-band";
+import { ClutchBadges } from "@/components/sections/clutch-badges";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Section } from "@/components/ui/section";
 import { WorkGrid } from "@/components/work/work-grid";
@@ -29,6 +30,7 @@ export default function WorkPage() {
       </Section>
       <Section className="border-t border-line">
         <Testimonials items={testimonials} />
+        <ClutchBadges className="mt-16" />
       </Section>
       <CtaBand title="Have something similar in mind?" />
     </>
