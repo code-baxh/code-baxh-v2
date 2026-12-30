@@ -19,8 +19,20 @@ export const clutchProfile = {
   url: "https://clutch.co/profile/codebaxh",
   rating: "5.0",
   reviews: 1,
-  checked: "2026-12-20",
+  checked: "2026-12-30",
 } as const;
+
+/**
+ * "Top Company" badges from the CodeBaxh dashboard on Clutch, downloaded with Clutch's own
+ * button. Clutch gives one to companies ranked in the top 15 of a list. They are local lists,
+ * so always show the region. Replace them when Clutch issues the next year's badges.
+ */
+export const clutchBadges = [
+  { src: "/images/clutch/ai-missouri-2026.png", alt: "Clutch badge: Top Artificial Intelligence Company, Missouri, 2026" },
+  { src: "/images/clutch/app-development-missouri-2026.png", alt: "Clutch badge: Top App Development Company, Missouri, 2026" },
+  { src: "/images/clutch/api-development-kansas-city-2026.png", alt: "Clutch badge: Top API Development Company, Kansas City, 2026" },
+  { src: "/images/clutch/ai-agents-kansas-city-2026.png", alt: "Clutch badge: Top AI Agents Company, Kansas City, 2026" },
+] as const;
 
 /**
  * Client reviews from Bilal Khursheed's public Upwork profile, quoted word for word.

@@ -8,6 +8,7 @@ import { CaseStudyCard } from "@/components/cards/case-study-card";
 import { PostCard } from "@/components/blog/post-card";
 import { CtaBand } from "@/components/sections/cta-band";
 import { FaqList } from "@/components/sections/faq-list";
+import { ClutchBadges } from "@/components/sections/clutch-badges";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Hero } from "@/components/hero/hero";
 import { ToolLogos } from "@/components/sections/tool-logos";
@@ -162,6 +163,7 @@ export default function HomePage() {
           ))}
         </ul>
         <Testimonials items={featuredTestimonials} className="mt-24" />
+        <ClutchBadges className="mt-16" />
       </Section>
 
       {/* Process */}
