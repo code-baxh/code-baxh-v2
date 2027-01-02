@@ -41,6 +41,9 @@ const nextConfig: NextConfig = {
       { source: "/rushdeck/privacy", destination: "/rushdeck/privacy.html" },
       { source: "/faintline/privacy", destination: "/faintline/privacy.html" },
       { source: "/faintline/terms", destination: "/faintline/terms.html" },
+      // Voice note pages, built by scripts/voice-notes/build.py.
+      { source: "/voice-notes", destination: "/voice-notes/index.html" },
+      { source: "/voice-notes/:slug", destination: "/voice-notes/:slug.html" },
     ];
   },
   async redirects() {

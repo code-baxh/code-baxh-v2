@@ -5,7 +5,7 @@ import { registeredAddress, site } from "@/config/site";
 import type { ContactData, MessageData } from "./contact-schema";
 import { abs } from "./seo";
 
-type Mail = { to: string; subject: string; html: string; text: string; replyTo?: string };
+type Mail = { to: string; subject: string; html: string; text: string; replyTo?: string; attachments?: { filename: string; content: Buffer }[] };
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -124,4 +124,41 @@ export function sendMessage(data: MessageData) {
       ["Phone", data.phone || "Not given"],
     ],
   });
+}
+
+/** Free voice note sample: the recording goes to the team inbox, then the sender gets a short confirmation. */
+export async function sendVoiceSample({ email, filename, details, content }: {
+  email: string;
+  filename: string;
+  details: string;
+  content: Buffer;
+}) {
+  const about = `Speaker and date: ${details || "not given"}`;
+  await send({
+    to: process.env.CONTACT_TO_EMAIL || site.contact.enquiriesEmail,
+    replyTo: email,
+    subject: "Voice note sample request",
+    html: shell(
+      "Voice note sample request",
+      `<p style="font-size:15px;line-height:1.6;margin:0">From ${esc(email)}. The recording is attached. Delete it, and the finished PDF, within 7 days of sending the sample.</p><p style="font-size:15px;line-height:1.6">${esc(about)}</p>`,
+    ),
+    text: `From ${email}. The recording is attached. Delete it, and the finished PDF, within 7 days of sending the sample.\n\n${about}`,
+    attachments: [{ filename, content }],
+  });
+  const note =
+    "We have received your recording. We prepare each sample one at a time and will email you the PDF. The English will be a draft that no professional translator has checked.";
+  try {
+    await send({
+      to: email,
+      subject: "We have your voice note | CodeBaxh",
+      html: shell(
+        "We have your voice note.",
+        `<p style="font-size:15px;line-height:1.6;margin:0 0 14px">${note}</p><p style="font-size:13px;line-height:1.6;margin:0;color:#a0a9ba">If you did not send this, reply and we will delete it.</p>`,
+      ),
+      text: `${note}\n\nIf you did not send this, reply and we will delete it.\n\nCodeBaxh`,
+    });
+  } catch (err) {
+    // The request itself arrived, so the visitor should not be asked to send it again.
+    console.error("[voice-sample] confirmation failed:", err);
+  }
 }

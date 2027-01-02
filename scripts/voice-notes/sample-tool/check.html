@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Check a voice note draft</title><style>
+*{box-sizing:border-box}body{margin:0;color:#14213a;font:17px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif}main{max-width:1000px;margin:0 auto;padding:28px 20px 120px}h1{font-size:32px;line-height:1.15;margin:0 0 10px}h2{font-size:21px;margin:36px 0 8px}
+audio{width:100%;display:block;margin:8px 0 16px}label{display:block;font-weight:600;font-size:15px;margin:10px 0 4px}textarea,input[type=text]{width:100%;font:17px/1.5 Charter,Georgia,serif;color:#14213a;padding:10px;border:1px solid #4f5b70;background:#fff;resize:vertical}
+.row{border:1px solid #b9c6da;padding:16px 18px;margin:0 0 16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.other{font-size:15px;color:#4f5b70;margin:8px 0 0}.note textarea{border-left:5px solid #ffd84a}
+footer{position:fixed;left:0;right:0;bottom:0;background:#eef2f8;border-top:1px solid #b9c6da;padding:12px 20px}footer div{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}footer label{margin:0;font-weight:400;font-size:16px;flex:1 1 320px;display:flex;gap:10px}footer input{width:20px;height:20px;flex:none}
+button{font:600 17px "Avenir Next",system-ui,sans-serif;background:#14213a;color:#fff;border:0;padding:13px 20px;cursor:pointer}:focus-visible{outline:3px solid #ffd84a;outline-offset:1px;box-shadow:0 0 0 2px #14213a}#msg{font-weight:600;flex-basis:100%}#msg:empty{display:none}@media(max-width:700px){.two{grid-template-columns:1fr}}
+</style></head><body><main><h1>Check this draft</h1><p>Software wrote the Spanish and the English below, and it makes mistakes. Play each recording to the end and correct the text.</p>
+<ul><li><b>Spanish:</b> write exactly what you hear, with repeats and half words (maña-). Use [unintelligible] if you cannot hear it. Do not guess.</li><li><b>English:</b> check who does what, to whom, amounts, dates and "not". Do not soften anything.</li><li><b>Note:</b> keep it only if a professional translator should look at that point. Otherwise clear it.</li></ul><p>This page works without the internet. Nothing you type is sent anywhere.</p>
+<label for="people">People in the recordings, if you know</label><input type="text" id="people"><div id="list"></div></main>
+<footer><div><label><input type="checkbox" id="ok"><span>I understand spoken Spanish. I played every recording to the end and corrected the text.</span></label><button id="save">Save my corrections</button><span id="msg" role="status"></span></div></footer>
+<script type="application/json" id="data">__DATA__</script><script>
+const { draft, audio } = JSON.parse(document.getElementById("data").textContent);
+const list = document.getElementById("list"), msg = document.getElementById("msg"), people = document.getElementById("people");
+let changed = false;
+people.value = draft.people === "Not given" ? "" : draft.people;
+function field(row, key, label, box, lines) {
+  const l = document.createElement("label"), t = document.createElement(lines ? "textarea" : "input");
+  t.id = key + row.n; l.htmlFor = t.id; l.textContent = label; t.value = row[key];
+  if (lines) t.rows = Math.max(lines, Math.ceil(row[key].length / 42)); else t.type = "text";
+  if (key === "spanish") t.lang = "es";
+  t.oninput = () => { row[key] = t.value; };
+  const d = document.createElement("div"); if (key === "check") d.className = "note"; d.append(l, t); box.append(d);
+}
+draft.recordings.forEach((rec, i) => {
+  const h = document.createElement("h2"); h.textContent = `Recording ${i + 1}: ${rec.file} (${rec.length})`;
+  const a = document.createElement("audio"); a.controls = true; a.preload = "metadata"; a.src = audio[i];
+  list.append(h, a);
+  draft.rows.filter((r) => r.recording === i + 1).forEach((row) => {
+    const box = document.createElement("div"); box.className = "row";
+    const top = document.createElement("div"); top.className = "two";
+    field(row, "speaker", `Row ${row.n}, starts at ${row.at}. Speaker`, top); field(row, "date", "Date and time, if known", top);
+    const mid = document.createElement("div"); mid.className = "two";
+    field(row, "spanish", "Spanish", mid, 3); field(row, "english", "English", mid, 3);
+    box.append(top, mid);
+    if (row.other_translation) { const p = document.createElement("p"); p.className = "other"; p.textContent = "Second translation, for comparison: " + row.other_translation; box.append(p); }
+    field(row, "check", "Note for a translator", box, 2); list.append(box);
+  });
+});
+document.addEventListener("input", () => { changed = true; });
+addEventListener("beforeunload", (e) => { if (changed) e.preventDefault(); });
+document.getElementById("save").onclick = () => {
+  const done = document.getElementById("ok").checked;
+  const empty = draft.rows.find((r) => !r.spanish.trim() || !r.english.trim());
+  if (done && empty) { msg.textContent = `Row ${empty.n} has an empty Spanish or English box. Fill it in first.`; return; }
+  draft.people = people.value.trim() || "Not given";
+  draft.checked_by_spanish_speaker = done;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(draft, null, 2)], { type: "application/json" }));
+  a.download = "draft-checked.json"; a.click(); changed = false;
+  msg.textContent = done ? "Saved as draft-checked.json in your downloads. Send that file back." : "Saved, but not marked as finished. Tick the box when you have checked everything, then save again.";
+};
+</script></body></html>
