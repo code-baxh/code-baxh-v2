@@ -98,9 +98,10 @@ def shell(p):
 for old in glob.glob(OUT + "/*.html"): os.remove(old)
 robots = "" if LIVE else '<meta name="robots" content="noindex,nofollow">'
 for p in pages:
-    u, t, d = SITE + url(p["slug"]), e(p["title"]), e(p["desc"])
+    # The host serves the first page with a closing slash, so search engines are given that address.
+    u, t, d = SITE + url(p["slug"]) + ("/" if p["slug"] == "index" else ""), e(p["title"]), e(p["desc"])
     open(f'{OUT}/{p["slug"]}.html',"w").write(f'''<!DOCTYPE html><html lang="{p["lang"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{robots}<title>{t}</title><meta name="description" content="{d}"><link rel="canonical" href="{u}"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{u}"><meta property="og:type" content="website"><link rel="stylesheet" href="/voice-notes/style.css"></head><body>{shell(p)}{JS if p["slug"]=="index" else ""}</body></html>''')
 open(OUT + "/style.css","w").write(open("style.css").read())
-paths = [url(p["slug"]) for p in pages] if LIVE else []
+paths = [url(p["slug"]) + ("/" if p["slug"] == "index" else "") for p in pages] if LIVE else []
 open(ROOT + "/src/content/voice-notes.ts","w").write("/** Written by scripts/voice-notes/build.py. Empty until the pages are launched. */\nexport const voiceNotePaths: string[] = " + json.dumps(paths, indent=2) + ";\n")
 print(len(pages), "pages,", "LIVE" if LIVE else "draft")

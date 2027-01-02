@@ -1,6 +1,6 @@
 /** Written by scripts/voice-notes/build.py. Empty until the pages are launched. */
 export const voiceNotePaths: string[] = [
-  "/voice-notes",
+  "/voice-notes/",
   "/voice-notes/certified-translation-text-messages-court",
   "/voice-notes/export-whatsapp-chat-with-voice-messages",
   "/voice-notes/print-text-messages-for-court",
