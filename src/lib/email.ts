@@ -162,3 +162,15 @@ export async function sendVoiceSample({ email, filename, details, content }: {
     console.error("[voice-sample] confirmation failed:", err);
   }
 }
+
+/** Urdu reading course: one line to the team inbox for each person who asks to hear when lessons open. */
+export function sendUrduSignup(email: string) {
+  const line = `${email} asked to hear when more Urdu lessons open.`;
+  return send({
+    to: process.env.CONTACT_TO_EMAIL || site.contact.enquiriesEmail,
+    replyTo: email,
+    subject: "Urdu course sign-up",
+    html: shell("Urdu course sign-up", `<p style="font-size:15px;line-height:1.6;margin:0">${esc(line)}</p>`),
+    text: line,
+  });
+}

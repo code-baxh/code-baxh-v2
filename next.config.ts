@@ -44,6 +44,9 @@ const nextConfig: NextConfig = {
       // Voice note pages, built by scripts/voice-notes/build.py.
       { source: "/voice-notes", destination: "/voice-notes/index.html" },
       { source: "/voice-notes/:slug", destination: "/voice-notes/:slug.html" },
+      // Urdu reading course pages, built by scripts/urdu/build.py.
+      { source: "/urdu", destination: "/urdu/index.html" },
+      { source: "/urdu/:slug", destination: "/urdu/:slug.html" },
     ];
   },
   async redirects() {

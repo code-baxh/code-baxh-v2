@@ -4,6 +4,7 @@ import { caseStudies } from "@/content/case-studies";
 import { markets } from "@/content/markets";
 import { services } from "@/content/services";
 import { team } from "@/content/team";
+import { urduPaths } from "@/content/urdu";
 import { voiceNotePaths } from "@/content/voice-notes";
 import { getAllPosts, getCategories, totalBlogPages } from "@/lib/blog";
 import { abs } from "@/lib/seo";
@@ -21,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...fixed.map((p) => ({ url: abs(p), lastModified: evergreen })),
     ...voiceNotePaths.map((p) => ({ url: abs(p), lastModified: "2027-01-02" })),
+    ...urduPaths.map((p) => ({ url: abs(p), lastModified: "2027-01-02" })),
     { url: abs("/blog"), lastModified: latestPost },
     ...services.map((s) => ({ url: abs(`/services/${s.slug}`), lastModified: evergreen })),
     ...markets.map((m) => ({ url: abs(`/markets/${m.slug}`), lastModified: evergreen })),
